@@ -7,6 +7,7 @@ on:
       - "**/*.csproj"
       - "**/*.slnx"
       - "**/Campaign/**"
+      - "Poe2Radar.bat"
       - ".github/workflows/campaign-build.yml"
 
 permissions:
@@ -29,6 +30,32 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -p:DebugType=none -p:DebugSymbols=false
           -o campaign-publish
+      - name: Check launcher diagnostics with the game closed
+        shell: pwsh
+        run: |
+          $admin = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+          if (!$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+            throw "The launcher check needs an elevated Windows runner."
+          }
+          $testDir = Join-Path $env:RUNNER_TEMP 'Radar launcher test'
+          New-Item -ItemType Directory -Path $testDir | Out-Null
+          Copy-Item Poe2Radar.bat $testDir
+          Copy-Item -Recurse campaign-publish (Join-Path $testDir 'Poe2Radar')
+          Push-Location $testDir
+          try {
+            $PSNativeCommandUseErrorActionPreference = $false
+            $output = cmd.exe /d /c 'call Poe2Radar.bat < NUL'
+            $exitCode = $LASTEXITCODE
+            $output | Write-Host
+            if ($exitCode -ne 1 -or ($output -join "`n") -notmatch '\[EXIT\] Code: 1') {
+              throw "The launcher did not report and preserve the exit code."
+            }
+            if ((Get-Content 'Poe2Radar/startup.log' -Raw) -notmatch 'PoE2 not running') {
+              throw "The startup log is missing the game's absence diagnostic."
+            }
+          } finally {
+            Pop-Location
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: POE2Radar-Campaign-win-x64
