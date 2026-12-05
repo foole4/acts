@@ -1,0 +1,11 @@
+{
+  "Index": 5,
+  "Status": {
+    "zone": "done",
+    "inventory": "done",
+    "map": "done",
+    "atlas": "done",
+    "life": "done",
+    "build": "done"
+  }
+}

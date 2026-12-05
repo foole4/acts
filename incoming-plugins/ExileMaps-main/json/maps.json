@@ -1,0 +1,2604 @@
+{
+  "MapAbyss": {
+    "Name": "Abyss",
+    "IDs": [
+      "MapAbyss",
+      "MapAbyss_NoBoss"
+    ],
+    "ShortestId": "MapAbyss",
+    "Biomes": [
+      "Desert",
+      "Mountain",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -10
+  },
+  "MapAlpineRidge": {
+    "Name": "Alpine Ridge",
+    "IDs": [
+      "MapAlpineRidge",
+      "MapAlpineRidge_NoBoss"
+    ],
+    "ShortestId": "MapAlpineRidge",
+    "Biomes": [
+      "Tower",
+      "EzomyteCity",
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 255, 253, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapAugury": {
+    "Name": "Augury",
+    "IDs": [
+      "MapAugury",
+      "MapAugury_NoBoss"
+    ],
+    "ShortestId": "MapAugury",
+    "Biomes": [
+      "Forest",
+      "Forest",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapAzmerianRanges": {
+    "Name": "Azmerian Ranges",
+    "IDs": [
+      "MapAzmerianRanges_NoBoss",
+      "MapAzmerianRanges"
+    ],
+    "ShortestId": "MapAzmerianRanges",
+    "Biomes": [
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapBackwash": {
+    "Name": "Backwash",
+    "IDs": [
+      "MapBackwash",
+      "MapBackwash_NoBoss"
+    ],
+    "ShortestId": "MapBackwash",
+    "Biomes": [
+      "Swamp",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "Bastille": {
+    "Name": "Bastille",
+    "IDs": [
+      "MapBastille",
+      "MapBastille_NoBoss"
+    ],
+    "ShortestId": "MapBastille",
+    "Biomes": [
+      "Mountain",
+      "Grass",
+      "Desert"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "Bloodbowl": {
+    "Name": "Bloodbowl",
+    "IDs": [],
+    "ShortestId": "",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapBloodwood": {
+    "Name": "Bloodwood",
+    "IDs": [
+      "MapBloodwood",
+      "MapBloodwood_NoBoss"
+    ],
+    "ShortestId": "MapBloodwood",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapBloomingField": {
+    "Name": "Blooming Field",
+    "IDs": [
+      "MapBloomingField_NoBoss",
+      "MapBloomingField"
+    ],
+    "ShortestId": "MapBloomingField",
+    "Biomes": [
+      "Forest",
+      "Grass",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapBluff": {
+    "Name": "Bluff",
+    "IDs": [
+      "MapBluff",
+      "MapBluff_NoBoss"
+    ],
+    "ShortestId": "MapBluff",
+    "Biomes": [
+      "Tower",
+      "Grass"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 255, 253, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapBurialBog": {
+    "Name": "Burial Bog",
+    "IDs": [
+      "MapBurialBog_NoBoss",
+      "MapBurialBog"
+    ],
+    "ShortestId": "MapBurialBog",
+    "Biomes": [
+      "Swamp",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapHideoutCanal_Claimable": {
+    "Name": "Canal Hideout",
+    "IDs": [
+      "MapHideoutCanal_Claimable"
+    ],
+    "ShortestId": "MapHideoutCanal_Claimable",
+    "Biomes": [
+      "Grass",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapCenotes": {
+    "Name": "Cenotes",
+    "IDs": [
+      "MapCenotes",
+      "MapCenotes_NoBoss"
+    ],
+    "ShortestId": "MapCenotes",
+    "Biomes": [
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapChannel": {
+    "Name": "Channel",
+    "IDs": [
+      "MapChannel",
+      "MapChannel_NoBoss"
+    ],
+    "ShortestId": "MapChannel",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapCreek": {
+    "Name": "Creek",
+    "IDs": [
+      "MapCreek_NoBoss",
+      "MapCreek"
+    ],
+    "ShortestId": "MapCreek",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapCrimsonShores": {
+    "Name": "Crimson Shores",
+    "IDs": [
+      "MapCrimsonShores_NoBoss",
+      "MapCrimsonShores"
+    ],
+    "ShortestId": "MapCrimsonShores",
+    "Biomes": [
+      "Water",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapCrypt": {
+    "Name": "Crypt",
+    "IDs": [
+      "MapCrypt",
+      "MapCrypt_NoBoss"
+    ],
+    "ShortestId": "MapCrypt",
+    "Biomes": [
+      "Mountain",
+      "Grass",
+      "Desert"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapDecay": {
+    "Name": "Decay",
+    "IDs": [
+      "MapDecay_NoBoss",
+      "MapDecay"
+    ],
+    "ShortestId": "MapDecay",
+    "Biomes": [
+      "Forest",
+      "Forest",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapDerelictMansion": {
+    "Name": "Derelict Mansion",
+    "IDs": [
+      "MapDerelictMansion_NoBoss"
+    ],
+    "ShortestId": "MapDerelictMansion",
+    "Biomes": [
+      "Grass",
+      "Forest",
+      "Desert"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapDeserted": {
+    "Name": "Deserted",
+    "IDs": [
+      "MapDeserted",
+      "MapDeserted_NoBoss"
+    ],
+    "ShortestId": "MapDeserted",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapHideoutFelled_Claimable": {
+    "Name": "Felled Hideout",
+    "IDs": [
+      "MapHideoutFelled_Claimable"
+    ],
+    "ShortestId": "MapHideoutFelled_Claimable",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapForge": {
+    "Name": "Forge",
+    "IDs": [
+      "MapForge",
+      "MapForge_NoBoss"
+    ],
+    "ShortestId": "MapForge",
+    "Biomes": [
+      "Mountain",
+      "Desert",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapFortress": {
+    "Name": "Fortress",
+    "IDs": [
+      "MapFortress",
+      "MapFortress_NoBoss"
+    ],
+    "ShortestId": "MapFortress",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapFrozenFalls": {
+    "Name": "Frozen Falls",
+    "IDs": [
+      "MapFrozenFalls",
+      "MapFrozenFalls_NoBoss"
+    ],
+    "ShortestId": "MapFrozenFalls",
+    "Biomes": [
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "GothicCity": {
+    "Name": "Gothic City",
+    "IDs": [],
+    "ShortestId": "",
+    "Biomes": [
+      "Grass",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapGrimhaven": {
+    "Name": "Grimhaven",
+    "IDs": [
+      "MapGrimhaven",
+      "MapGrimhaven_NoBoss"
+    ],
+    "ShortestId": "MapGrimhaven",
+    "Biomes": [],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "216, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapHeadland": {
+    "Name": "Headland",
+    "IDs": [
+      "MapHeadland",
+      "MapHeadland_NoBoss"
+    ],
+    "ShortestId": "MapHeadland",
+    "Biomes": [
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapHiddenGrotto": {
+    "Name": "Hidden Grotto",
+    "IDs": [
+      "MapHiddenGrotto",
+      "MapHiddenGrotto_NoBoss"
+    ],
+    "ShortestId": "MapHiddenGrotto",
+    "Biomes": [
+      "Forest",
+      "Grass",
+      "Mountain",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapHive": {
+    "Name": "Hive",
+    "IDs": [
+      "MapHive",
+      "MapHive_NoBoss"
+    ],
+    "ShortestId": "MapHive",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "Inferno": {
+    "Name": "Inferno",
+    "IDs": [
+      "MapInferno",
+      "MapInferno_NoBoss"
+    ],
+    "ShortestId": "MapInferno",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapHideoutLimestone_Claimable": {
+    "Name": "Limestone Hideout",
+    "IDs": [
+      "MapHideoutLimestone_Claimable"
+    ],
+    "ShortestId": "MapHideoutLimestone_Claimable",
+    "Biomes": [
+      "Water",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapUberBoss_JadeCitadel": {
+    "Name": "Jade Isles",
+    "IDs": [
+      "MapUberBoss_JadeCitadel"
+    ],
+    "ShortestId": "MapUberBoss_JadeCitadel",
+    "Biomes": [
+      "Water",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapLoftySummit": {
+    "Name": "Lofty Summit",
+    "IDs": [
+      "MapLoftySummit_NoBoss",
+      "MapLoftySummit"
+    ],
+    "ShortestId": "MapLoftySummit",
+    "Biomes": [
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapLostTowers": {
+    "Name": "Lost Towers",
+    "IDs": [
+      "MapLostTowers",
+      "MapLostTowers_NoBoss"
+    ],
+    "ShortestId": "MapLostTowers",
+    "Biomes": [
+      "Tower",
+      "Forest",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 255, 253, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapMesa": {
+    "Name": "Mesa",
+    "IDs": [
+      "MapMesa",
+      "MapMesa_NoBoss"
+    ],
+    "ShortestId": "MapMesa",
+    "Biomes": [
+      "Tower",
+      "Desert"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 255, 253, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapMineshaft": {
+    "Name": "Mineshaft",
+    "IDs": [
+      "MapMineshaft",
+      "MapMineshaft_NoBoss"
+    ],
+    "ShortestId": "MapMineshaft",
+    "Biomes": [
+      "FaridunCity",
+      "Mountain",
+      "Desert",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapMire": {
+    "Name": "Mire",
+    "IDs": [
+      "MapMire",
+      "MapMire_NoBoss"
+    ],
+    "ShortestId": "MapMire",
+    "Biomes": [
+      "Swamp",
+      "Forest",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapNecropolis": {
+    "Name": "Necropolis",
+    "IDs": [
+      "MapNecropolis_NoBoss",
+      "MapNecropolis"
+    ],
+    "ShortestId": "MapNecropolis",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapOasis": {
+    "Name": "Oasis",
+    "IDs": [
+      "MapOasis",
+      "MapOasis_NoBoss"
+    ],
+    "ShortestId": "MapOasis",
+    "Biomes": [
+      "Desert",
+      "FaridunCity",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "Outlands": {
+    "Name": "Outlands",
+    "IDs": [
+      "MapOutlands",
+      "MapOutlands_NoBoss"
+    ],
+    "ShortestId": "MapOutlands",
+    "Biomes": [
+      "Desert",
+      "FaridunCity",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapPenitentiary": {
+    "Name": "Penitentiary",
+    "IDs": [
+      "MapPenitentiary_NoBoss",
+      "MapPenitentiary"
+    ],
+    "ShortestId": "MapPenitentiary",
+    "Biomes": [
+      "Grass",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapRavine": {
+    "Name": "Ravine",
+    "IDs": [
+      "MapRavine_NoBoss",
+      "MapRavine"
+    ],
+    "ShortestId": "MapRavine",
+    "Biomes": [
+      "Mountain",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapRiverside": {
+    "Name": "Riverside",
+    "IDs": [
+      "MapRiverside",
+      "MapRiverside_NoBoss"
+    ],
+    "ShortestId": "MapRiverside",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "Rockpools": {
+    "Name": "Rockpools",
+    "IDs": [
+      "MapRockpools",
+      "MapRockpools_NoBoss"
+    ],
+    "ShortestId": "MapRockpools",
+    "Biomes": [
+      "Forest",
+      "Swamp",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapRustbowl": {
+    "Name": "Rustbowl",
+    "IDs": [
+      "MapRustbowl",
+      "MapRustbowl_NoBoss"
+    ],
+    "ShortestId": "MapRustbowl",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapSandspit": {
+    "Name": "Sandspit",
+    "IDs": [
+      "MapSandspit",
+      "MapSandspit_NoBoss"
+    ],
+    "ShortestId": "MapSandspit",
+    "Biomes": [
+      "Water",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapSavanna": {
+    "Name": "Savannah",
+    "IDs": [
+      "MapSavanna_NoBoss",
+      "MapSavanna"
+    ],
+    "ShortestId": "MapSavanna",
+    "Biomes": [
+      "Grass",
+      "Desert",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapSeepage": {
+    "Name": "Seepage",
+    "IDs": [
+      "MapSeepage_NoBoss",
+      "MapSeepage"
+    ],
+    "ShortestId": "MapSeepage",
+    "Biomes": [
+      "Forest",
+      "Forest",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapHideoutShrine_Claimable": {
+    "Name": "Shrine Hideout",
+    "IDs": [
+      "MapHideoutShrine_Claimable"
+    ],
+    "ShortestId": "MapHideoutShrine_Claimable",
+    "Biomes": [
+      "Desert",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapSwampTower": {
+    "Name": "Sinking Spire",
+    "IDs": [
+      "MapSwampTower",
+      "MapSwampTower_NoBoss"
+    ],
+    "ShortestId": "MapSwampTower",
+    "Biomes": [
+      "Tower",
+      "Swamp",
+      "VaalCity"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 255, 253, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapSlick": {
+    "Name": "Slick",
+    "IDs": [
+      "MapSlick",
+      "MapSlick_NoBoss"
+    ],
+    "ShortestId": "MapSlick",
+    "Biomes": [
+      "Mountain",
+      "Desert",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapSpiderWoods": {
+    "Name": "Spider Woods",
+    "IDs": [
+      "MapSpiderWoods",
+      "MapSpiderWoods_NoBoss"
+    ],
+    "ShortestId": "MapSpiderWoods",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapSteamingSprings": {
+    "Name": "Steaming Springs",
+    "IDs": [
+      "MapSteamingSprings",
+      "MapSteamingSprings_NoBoss"
+    ],
+    "ShortestId": "MapSteamingSprings",
+    "Biomes": [
+      "Mountain",
+      "Grass",
+      "Forest"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapSteppe": {
+    "Name": "Steppe",
+    "IDs": [
+      "MapSteppe",
+      "MapSteppe_NoBoss"
+    ],
+    "ShortestId": "MapSteppe",
+    "Biomes": [
+      "Grass",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapSulphuricCaverns": {
+    "Name": "Sulphuric Caverns",
+    "IDs": [
+      "MapSulphuricCaverns",
+      "MapSulphuricCaverns_NoBoss"
+    ],
+    "ShortestId": "MapSulphuricCaverns",
+    "Biomes": [
+      "Mountain",
+      "Swamp",
+      "Desert"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapSump": {
+    "Name": "Sump",
+    "IDs": [
+      "MapSump_NoBoss",
+      "MapSump"
+    ],
+    "ShortestId": "MapSump",
+    "Biomes": [
+      "Swamp",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapSunTemple": {
+    "Name": "Sun Temple",
+    "IDs": [
+      "MapSunTemple_NoBoss",
+      "MapSunTemple"
+    ],
+    "ShortestId": "MapSunTemple",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -25
+  },
+  "MapTrenches": {
+    "Name": "Trenches",
+    "IDs": [
+      "MapTrenches_NoBoss",
+      "MapTrenches"
+    ],
+    "ShortestId": "MapTrenches",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapUberBoss_CopperCitadel": {
+    "Name": "The Copper Citadel",
+    "IDs": [
+      "MapUberBoss_CopperCitadel"
+    ],
+    "ShortestId": "MapUberBoss_CopperCitadel",
+    "Biomes": [
+      "UberBoss",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "255, 47, 49, 169",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUberBoss_IronCitadel": {
+    "Name": "The Iron Citadel",
+    "IDs": [
+      "MapUberBoss_IronCitadel"
+    ],
+    "ShortestId": "MapUberBoss_IronCitadel",
+    "Biomes": [
+      "UberBoss",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "255, 47, 49, 169",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUberBoss_StoneCitadel": {
+    "Name": "The Stone Citadel",
+    "IDs": [
+      "MapUberBoss_StoneCitadel"
+    ],
+    "ShortestId": "MapUberBoss_StoneCitadel",
+    "Biomes": [
+      "UberBoss",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "255, 47, 49, 169",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "G_Endgame_Town": {
+    "Name": "The Ziggurat Refuge",
+    "IDs": [
+      "G_Endgame_Town"
+    ],
+    "ShortestId": "G_Endgame_Town",
+    "Biomes": [],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapVaalCity": {
+    "Name": "Vaal City",
+    "IDs": [
+      "MapVaalCity",
+      "MapVaalCity_NoBoss"
+    ],
+    "ShortestId": "MapVaalCity",
+    "Biomes": [
+      "Swamp",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapVaalFactory": {
+    "Name": "Vaal Factory",
+    "IDs": [
+      "MapVaalFactory_NoBoss",
+      "MapVaalFactory"
+    ],
+    "ShortestId": "MapVaalFactory",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -10
+  },
+  "MapVaalFoundry": {
+    "Name": "Vaal Foundry",
+    "IDs": [
+      "MapVaalFoundry_NoBoss",
+      "MapVaalFoundry"
+    ],
+    "ShortestId": "MapVaalFoundry",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -10
+  },
+  "MapVaalVillage": {
+    "Name": "Vaal Village",
+    "IDs": [
+      "MapVaalVillage"
+    ],
+    "ShortestId": "MapVaalVillage",
+    "Biomes": [
+      "Swamp",
+      "VaalCity",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapWetlands": {
+    "Name": "Wetlands",
+    "IDs": [
+      "MapWetlands_NoBoss",
+      "MapWetlands"
+    ],
+    "ShortestId": "MapWetlands",
+    "Biomes": [
+      "Swamp",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapWillow": {
+    "Name": "Willow",
+    "IDs": [
+      "MapWillow_NoBoss",
+      "MapWillow"
+    ],
+    "ShortestId": "MapWillow",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapWoodland": {
+    "Name": "Woodland",
+    "IDs": [
+      "MapWoodland_NoBoss",
+      "MapWoodland"
+    ],
+    "ShortestId": "MapWoodland",
+    "Biomes": [
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapUniqueCastaway": {
+    "Name": "Castaway",
+    "IDs": [
+      "MapUniqueCastaway"
+    ],
+    "ShortestId": "MapUniqueCastaway",
+    "Biomes": [
+      "Unique",
+      "Water",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueMerchant01": {
+    "Name": "Merchant's Campsite (01)",
+    "IDs": [
+      "MapUniqueMerchant01_Chimeral",
+      "MapUniqueMerchant01_Oasis",
+      "MapUniqueMerchant01_Sandswept"
+    ],
+    "ShortestId": "MapUniqueMerchant01",
+    "Biomes": [
+      "Unique",
+      "Desert",
+      "Forest",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueMerchant02": {
+    "Name": "Merchant's Campsite (02)",
+    "IDs": [
+      "MapUniqueMerchant02_Crimson",
+      "MapUniqueMerchant02_Farmland",
+      "MapUniqueMerchant02_Riverbank"
+    ],
+    "ShortestId": "MapUniqueMerchant02",
+    "Biomes": [
+      "Unique",
+      "Desert",
+      "Grass",
+      "Forest",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueMerchant03": {
+    "Name": "Moment of Zen",
+    "IDs": [
+      "MapUniqueMerchant03_Raft",
+      "MapUniqueMerchant03_Beach",
+      "MapUniqueMerchant03_Tropical"
+    ],
+    "ShortestId": "MapUniqueMerchant03",
+    "Biomes": [
+      "Unique",
+      "Water",
+      "Forest",
+      "Swamp"
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueUntaintedParadise": {
+    "Name": "Untainted Paradise",
+    "IDs": [
+      "MapUniqueUntaintedParadise"
+    ],
+    "ShortestId": "MapUniqueUntaintedParadise",
+    "Biomes": [
+      "Unique",
+      "Forest",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueVault": {
+    "Name": "Vaults of Kamasa",
+    "IDs": [
+      "MapUniqueVault"
+    ],
+    "ShortestId": "MapUniqueVault",
+    "Biomes": [
+      "Unique",
+      "VaalCity",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueMegalith": {
+    "Name": "The Phaaryl Megalith",
+    "IDs": [
+      "MapUniqueMegalith"
+    ],
+    "ShortestId": "MapUniqueMegalith",
+    "Biomes": [
+      "Unique",
+      "Forest",
+      "Grass",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueLake": {
+    "Name": "The Fractured Lake",
+    "IDs": [
+      "MapUniqueLake"
+    ],
+    "ShortestId": "MapUniqueLake",
+    "Biomes": [
+      "Unique",
+      "Water",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueSelenite": {
+    "Name": "The Silent Cave",
+    "IDs": [
+      "MapUniqueSelenite"
+    ],
+    "ShortestId": "MapUniqueSelenite",
+    "Biomes": [
+      "Unique",
+      "Desert",
+      "Mountain",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapUniqueWildwood": {
+    "Name": "The Viridian Wildwood",
+    "IDs": [
+      "MapUniqueWildwood"
+    ],
+    "ShortestId": "MapUniqueWildwood",
+    "Biomes": [
+      "Unique",
+      "Forest",
+      "Swamp",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 178, 255",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 100
+  },
+  "MapSpiderJungle": {
+    "Name": "Spider Jungle",
+    "IDs": [
+      "MapSpiderJungle",
+      "MapSpiderJungle_NoBoss"
+    ],
+    "ShortestId": "MapSpiderJungle",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapMarrow": {
+    "Name": "Marrow",
+    "IDs": [
+      "MapMarrow",
+      "MapMarrow_NoBoss"
+    ],
+    "ShortestId": "MapMarrow",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapVaalOutskirts": {
+    "Name": "Vaal Outskirts",
+    "IDs": [
+      "MapVaalOutskirts",
+      "MapVaalOutskirts_NoBoss"
+    ],
+    "ShortestId": "MapVaalOutskirts",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapBastion": {
+    "Name": "Bastion",
+    "IDs": [
+      "MapBastion",
+      "MapBastion_NoBoss"
+    ],
+    "ShortestId": "MapBastion",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapRefuge": {
+    "Name": "Refuge",
+    "IDs": [
+      "MapRefuge",
+      "MapRefuge_NoBoss"
+    ],
+    "ShortestId": "MapRefuge",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapPerch": {
+    "Name": "Perch",
+    "IDs": [
+      "MapPerch",
+      "MapPerch_NoBoss"
+    ],
+    "ShortestId": "MapPerch",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapKarst": {
+    "Name": "Karst",
+    "IDs": [
+      "MapKarst",
+      "MapKarst_NoBoss"
+    ],
+    "ShortestId": "MapKarst",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapTerrace": {
+    "Name": "Terrace",
+    "IDs": [
+      "MapTerrace",
+      "MapTerrace_NoBoss"
+    ],
+    "ShortestId": "MapTerrace",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapPlantation": {
+    "Name": "Plantation",
+    "IDs": [
+      "MapPlantation",
+      "MapPlantation_NoBoss"
+    ],
+    "ShortestId": "MapPlantation",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapEpitaph": {
+    "Name": "Epitaph",
+    "IDs": [
+      "MapEpitaph",
+      "MapEpitaph_NoBoss"
+    ],
+    "ShortestId": "MapEpitaph",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 25
+  },
+  "MapRupture": {
+    "Name": "Rupture",
+    "IDs": [
+      "MapRupture",
+      "MapRupture_NoBoss"
+    ],
+    "ShortestId": "MapRupture",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapOvergrown": {
+    "Name": "Overgrown",
+    "IDs": [
+      "MapOvergrown",
+      "MapOvergrown_NoBoss"
+    ],
+    "ShortestId": "MapOvergrown",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapCaldera": {
+    "Name": "Caldera",
+    "IDs": [
+      "MapCaldera",
+      "MapCaldera_NoBoss"
+    ],
+    "ShortestId": "MapCaldera",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapChasm": {
+    "Name": "Chasm",
+    "IDs": [
+      "MapChasm",
+      "MapChasm_NoBoss"
+    ],
+    "ShortestId": "MapChasm",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapSpring_": {
+    "Name": "Spring",
+    "IDs": [
+      "MapSpring_",
+      "MapSpring__NoBoss"
+    ],
+    "ShortestId": "MapSpring_",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapSevenWaters": {
+    "Name": "Confluence",
+    "IDs": [
+      "MapSevenWaters",
+      "MapSevenWaters_NoBoss"
+    ],
+    "ShortestId": "MapSevenWaters",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapCavernCity": {
+    "Name": "Sacred Reservoir",
+    "IDs": [
+      "MapCavernCity",
+      "MapCavernCity_NoBoss"
+    ],
+    "ShortestId": "MapCavernCity",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapWaywardIsle": {
+    "Name": "Wayward Isle",
+    "IDs": [
+      "MapWaywardIsle",
+      "MapWaywardIsle_NoBoss"
+    ],
+    "ShortestId": "MapWaywardIsle",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 20
+  },
+  "MapStronghold": {
+    "Name": "Stronghold",
+    "IDs": [
+      "MapStronghold",
+      "MapStronghold_NoBoss"
+    ],
+    "ShortestId": "MapStronghold",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapCrag": {
+    "Name": "Crag",
+    "IDs": [
+      "MapCrag",
+      "MapCrag_NoBoss"
+    ],
+    "ShortestId": "MapCrag",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapQimar": {
+    "Name": "Qimar",
+    "IDs": [
+      "MapQimar",
+      "MapQimar_NoBoss"
+    ],
+    "ShortestId": "MapQimar",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapDryPassage": {
+    "Name": "Dry Passage",
+    "IDs": [
+      "MapDryPassage",
+      "MapDryPassage_NoBoss"
+    ],
+    "ShortestId": "MapDryPassage",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapPort": {
+    "Name": "Port",
+    "IDs": [
+      "MapPort",
+      "MapPort_NoBoss"
+    ],
+    "ShortestId": "MapPort",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -5
+  },
+  "MapBoulevard": {
+    "Name": "Boulevard",
+    "IDs": [
+      "MapBoulevard",
+      "MapBoulevard_NoBoss"
+    ],
+    "ShortestId": "MapBoulevard",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapCliffside": {
+    "Name": "Cliffside",
+    "IDs": [
+      "MapCliffside",
+      "MapCliffside_NoBoss"
+    ],
+    "ShortestId": "MapCliffside",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -5
+  },
+  "MapSinkhole": {
+    "Name": "Sinkhole",
+    "IDs": [
+      "MapSinkhole",
+      "MapSinkhole_NoBoss"
+    ],
+    "ShortestId": "MapSinkhole",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -5
+  },
+  "MapFlotsam": {
+    "Name": "Flotsam",
+    "IDs": [
+      "MapFlotsam",
+      "MapFlotsam_NoBoss"
+    ],
+    "ShortestId": "MapFlotsam",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 10
+  },
+  "MapUniqueMerchant04_PirateShip": {
+    "Name": "The Voyage",
+    "IDs": [
+      "MapUniqueMerchant04_PirateShip",
+      "MapUniqueMerchant04_PirateShip_NoBoss"
+    ],
+    "ShortestId": "MapUniqueMerchant04_PirateShip",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapUniqueFreight_": {
+    "Name": "Freight",
+    "IDs": [
+      "MapUniqueFreight_",
+      "MapUniqueFreight__NoBoss"
+    ],
+    "ShortestId": "MapUniqueFreight_",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapHideoutFarmlands_Claimable": {
+    "Name": "Farmlands Hideout",
+    "IDs": [
+      "MapHideoutFarmlands_Claimable",
+      "MapHideoutFarmlands_Claimable_NoBoss"
+    ],
+    "ShortestId": "MapHideoutFarmlands_Claimable",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapHideoutPrison_Claimable": {
+    "Name": "Prison Hideout",
+    "IDs": [
+      "MapHideoutPrison_Claimable",
+      "MapHideoutPrison_Claimable_NoBoss"
+    ],
+    "ShortestId": "MapHideoutPrison_Claimable",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapArroyo": {
+    "Name": "Arroyo",
+    "IDs": [
+      "MapArroyo",
+      "MapArroyo_NoBoss"
+    ],
+    "ShortestId": "MapArroyo",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  },
+  "MapOrnateChambers": {
+    "Name": "Ornate Chambers",
+    "IDs": [
+      "MapOrnateChambers",
+      "MapOrnateChambers_NoBoss"
+    ],
+    "ShortestId": "MapOrnateChambers",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapCanyon": {
+    "Name": "Canyon",
+    "IDs": [
+      "MapCanyon",
+      "MapCanyon_NoBoss"
+    ],
+    "ShortestId": "MapCanyon",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapRazedFields": {
+    "Name": "Razed Fields",
+    "IDs": [
+      "MapRazedFields",
+      "MapRazedFields_NoBoss"
+    ],
+    "ShortestId": "MapRazedFields",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 0
+  },
+  "MapRugosa": {
+    "Name": "Rugosa",
+    "IDs": [
+      "MapRugosa",
+      "MapRugosa_NoBoss"
+    ],
+    "ShortestId": "MapRugosa",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -5
+  },
+  "MapRiverhold": {
+    "Name": "Riverhold",
+    "IDs": [
+      "MapRiverhold",
+      "MapRiverhold_NoBoss"
+    ],
+    "ShortestId": "MapRiverhold",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 15
+  },
+  "MapExcavation": {
+    "Name": "Digsite",
+    "IDs": [
+      "MapExcavation",
+      "MapExcavation_NoBoss"
+    ],
+    "ShortestId": "MapExcavation",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 5
+  },
+  "MapIceCave": {
+    "Name": "Ice Cave",
+    "IDs": [
+      "MapIceCave",
+      "MapIceCave_NoBoss"
+    ],
+    "ShortestId": "MapIceCave",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": -5
+  },
+  "MapVaalVault": {
+    "Name": "Sealed Vault",
+    "IDs": [
+      "MapVaalVault",
+      "MapVaalVault_NoBoss"
+    ],
+    "ShortestId": "MapVaalVault",
+    "Biomes": [
+      "",
+      "",
+      ""
+    ],
+    "NameColor": "255, 255, 255, 255",
+    "BackgroundColor": "220, 0, 0, 0",
+    "NodeColor": "200, 155, 155, 155",
+    "DrawLine": false,
+    "Highlight": true,
+    "Count": 0,
+    "LockedCount": 0,
+    "FogCount": 0,
+    "Weight": 1
+  }
+}
