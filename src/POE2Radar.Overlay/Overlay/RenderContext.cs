@@ -234,4 +234,5 @@ public sealed record RenderContext(
     float ExchangePanelY = 0f,
     bool ExchangeCollapsed = false,   // card shrunk to a small "expand" tab
     // Legend target id the Radar route-follow plugin is currently running. Empty when it is idle.
-    string RouteRunId = "");
+    string RouteRunId = "",
+    IReadOnlyList<string>? CampaignLines = null);

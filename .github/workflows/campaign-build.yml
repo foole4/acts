@@ -1,0 +1,36 @@
+name: Campaign Windows build
+
+on:
+  pull_request:
+    paths:
+      - "**/*.cs"
+      - "**/*.csproj"
+      - "**/*.slnx"
+      - "**/Campaign/**"
+      - ".github/workflows/campaign-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  win-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Publish self-contained radar
+        run: >-
+          dotnet publish src/POE2Radar.Overlay/POE2Radar.Overlay.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none -p:DebugSymbols=false
+          -o campaign-publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: POE2Radar-Campaign-win-x64
+          path: campaign-publish/
+          if-no-files-found: error
