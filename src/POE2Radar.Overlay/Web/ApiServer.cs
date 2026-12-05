@@ -1044,7 +1044,7 @@ public sealed class ApiServer : IDisposable
     }
 
 
-    private sealed record CampaignCommand(CampaignOptions? Options, string? Character, string? Step,
+    private sealed record CampaignCommand(CampaignOptionsUpdate? Options, string? Character, string? Step,
         bool? Done, string? Import, string? AtlasNotes, string? Pin);
 
     private void HandleCampaign(HttpListenerContext ctx, bool catalog)

@@ -135,7 +135,7 @@ public sealed class OverlayRenderer : IDisposable
                 DrawLootTags(rt, ctx);                 // value chips on the game's own loot tags (screen-space)
                 DrawHoverPrice(rt, ctx);               // price chip beside the hovered item's tooltip (screen-space)
                 DrawMonolithPanel(rt, ctx);            // nearby-monolith reward list (screen-space)
-                if (!ctx.ExchangeOpen) DrawCampaign(rt, ctx);
+                if (!ctx.ExchangeOpen || ctx.ExchangeOffered is not { Count: > 0 }) DrawCampaign(rt, ctx);
                 DrawCurrencyExchange(rt, ctx);         // currency-exchange order-book depth panel (top-right, screen-space)
             }
         }

@@ -15,6 +15,9 @@ internal sealed record CampaignOptions(bool Enabled = false, bool Routes = true,
     bool SideQuests = false, bool Vendor = true, bool LevelAdvice = true, string Language = "ru",
     string LogPath = "");
 
+internal sealed record CampaignOptionsUpdate(bool? Enabled, bool? Routes, bool? Bonuses, bool? SideQuests,
+    bool? Vendor, bool? LevelAdvice, string? Language, string? LogPath);
+
 internal sealed record CampaignView(uint AreaHash, int Act, string ZoneCode, string Zone, string Character, int Level, int AreaLevel,
     string[] Lines, string[] TargetIds, string[] ReadyIds, string LogStatus, string LogZone);
 
@@ -27,6 +30,8 @@ internal sealed class CampaignGuide
         .GroupBy(pair => pair.zone, StringComparer.OrdinalIgnoreCase)
         .ToDictionary(group => group.Key, group => group.Select(pair => pair.step).ToArray(), StringComparer.OrdinalIgnoreCase);
     private static readonly HashSet<string> StepIds = Steps.Select(step => step.Id).ToHashSet(StringComparer.Ordinal);
+    private static readonly string[] WaitingForAreaRu = ["КАМПАНИЯ", "Ожидаем данные текущей зоны…"];
+    private static readonly string[] WaitingForAreaEn = ["CAMPAIGN", "Waiting for current area data…"];
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
     private readonly object _sync = new();
@@ -43,9 +48,6 @@ internal sealed class CampaignGuide
 
     private sealed record State(CampaignOptions Options, Dictionary<string, HashSet<string>> Profiles,
         BuildPlan? Build = null, string AtlasNotes = "", string PinnedNode = "");
-
-    public string PinnedNode => Volatile.Read(ref _state).PinnedNode;
-    public string AtlasNotes => Volatile.Read(ref _state).AtlasNotes;
 
     public CampaignGuide(string configDir, string gameModule)
     {
@@ -69,6 +71,20 @@ internal sealed class CampaignGuide
 
     public CampaignOptions Options => Volatile.Read(ref _state).Options;
     public CampaignView? View => Volatile.Read(ref _view);
+
+    public IReadOnlyList<string>? HudLines(uint areaHash, bool atlasOpen)
+    {
+        var state = Volatile.Read(ref _state);
+        if (!state.Options.Enabled) return null;
+        if (atlasOpen && state.AtlasNotes.Length > 0)
+            return new[] { "ATLAS" }.Concat(state.AtlasNotes.Split('\n',
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(5)).ToArray();
+
+        // Text is independent of the terrain/route snapshot. Check the live area before drawing it.
+        if (View is { } view && view.AreaHash == areaHash && view.ZoneCode.Length != 0)
+            return view.Lines;
+        return state.Options.Language == "ru" ? WaitingForAreaRu : WaitingForAreaEn;
+    }
 
     public static int ActOf(string code) => code switch
     {
@@ -96,14 +112,30 @@ internal sealed class CampaignGuide
         return steps.ToArray();
     }
 
-    public void SetOptions(CampaignOptions options)
+    public void SetOptions(CampaignOptionsUpdate update)
     {
-        if (options.Language is not ("ru" or "en")) throw new ArgumentException("Select RU or EN.");
-        var path = (options.LogPath ?? "").Trim();
-        if (path.Length != 0 && (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\", StringComparison.Ordinal)
-            || Path.GetFileName(path) is not ("Client.txt" or "KakaoClient.txt")))
-            throw new ArgumentException("Use the absolute local path to Client.txt.");
-        lock (_sync) Save(_state with { Options = options with { LogPath = path } });
+        lock (_sync)
+        {
+            var current = _state.Options;
+            var language = update.Language ?? current.Language;
+            if (language is not ("ru" or "en")) throw new ArgumentException("Select RU or EN.");
+            var path = (update.LogPath ?? current.LogPath).Trim();
+            if (path.Length != 0 && (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\", StringComparison.Ordinal)
+                || Path.GetFileName(path) is not ("Client.txt" or "KakaoClient.txt")))
+                throw new ArgumentException("Use the absolute local path to Client.txt.");
+            var options = current with
+            {
+                Enabled = update.Enabled ?? current.Enabled,
+                Routes = update.Routes ?? current.Routes,
+                Bonuses = update.Bonuses ?? current.Bonuses,
+                SideQuests = update.SideQuests ?? current.SideQuests,
+                Vendor = update.Vendor ?? current.Vendor,
+                LevelAdvice = update.LevelAdvice ?? current.LevelAdvice,
+                Language = language,
+                LogPath = path
+            };
+            if (options != current) Save(_state with { Options = options });
+        }
     }
 
     public void SetCompleted(string character, string id, bool done)

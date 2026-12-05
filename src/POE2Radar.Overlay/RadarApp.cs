@@ -1435,9 +1435,7 @@ public sealed class RadarApp : IDisposable
             ExchangePanelY: ex.Open ? ex.PanelY : 0f,
             ExchangeCollapsed: ex.Open && ex.Collapsed,
             RouteRunId: campaignRoutes ? "" : _plugins.Route.ActiveId,
-            CampaignLines: ar.Open && campaignSettings.Enabled && _campaign.AtlasNotes.Length > 0
-                ? new[] { "ATLAS" }.Concat(_campaign.AtlasNotes.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(5)).ToArray()
-                : campaignView?.Lines);
+            CampaignLines: inGame && drawActive ? _campaign.HudLines(_areaHash, ar.Open) : null);
         // The overlay is only visible while PoE2 is foreground (Render draws nothing otherwise). Skip
         // the whole draw + UpdateLayeredWindow blit when unfocused — but render once on the focus-loss
         // transition so the last visible frame is cleared rather than left frozen on screen.

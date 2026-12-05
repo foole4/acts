@@ -555,20 +555,22 @@ internal static class DashboardHtml
         <div class="panel-grid">
           <div class="card" style="grid-column:1/-1">
             <h3>Act Settings</h3>
-            <div class="controls" id="actOptions" style="flex-wrap:wrap">
-              <label><input type="checkbox" data-act-opt="enabled"> Подсказки в игре</label>
-              <label><input type="checkbox" data-act-opt="routes"> Только маршруты кампании</label>
-              <label><input type="checkbox" data-act-opt="bonuses"> Постоянные бонусы</label>
-              <label><input type="checkbox" data-act-opt="sideQuests"> Побочные квесты</label>
-              <label><input type="checkbox" data-act-opt="vendor"> Торговцы при повышении уровня</label>
-              <label><input type="checkbox" data-act-opt="levelAdvice"> Темп прокачки</label>
-              <label>Язык подсказок <select data-act-opt="language"><option value="ru">RU</option><option value="en">EN</option></select></label>
-            </div>
-            <div class="row">
-              <label class="rl" for="actLog">Client.txt</label>
-              <input id="actLog" type="text" data-act-opt="logPath" style="width:100%" spellcheck="false">
-              <button id="actSave">Сохранить</button>
-            </div>
+            <fieldset id="actSettingsForm" disabled style="border:0;padding:0;margin:0;min-width:0">
+              <div class="controls" style="flex-wrap:wrap">
+                <label><input type="checkbox" data-act-opt="enabled"> Подсказки в игре</label>
+                <label><input type="checkbox" data-act-opt="routes"> Только маршруты кампании</label>
+                <label><input type="checkbox" data-act-opt="bonuses"> Постоянные бонусы</label>
+                <label><input type="checkbox" data-act-opt="sideQuests"> Побочные квесты</label>
+                <label><input type="checkbox" data-act-opt="vendor"> Торговцы при повышении уровня</label>
+                <label><input type="checkbox" data-act-opt="levelAdvice"> Темп прокачки</label>
+                <label>Язык подсказок <select data-act-opt="language"><option value="ru">RU</option><option value="en">EN</option></select></label>
+              </div>
+              <div class="row">
+                <label class="rl" for="actLog">Client.txt</label>
+                <input id="actLog" type="text" data-act-opt="logPath" style="width:100%" spellcheck="false">
+                <button id="actSave">Сохранить путь</button>
+              </div>
+            </fieldset>
             <div id="actLive" class="znotes" style="display:block;white-space:pre-wrap"></div>
             <div id="actMessage" role="status"></div>
           </div>
@@ -920,11 +922,12 @@ $$('.tab').forEach(t=>t.onclick=()=>{
   if(activeTab==='atlas'){ if(!atlasData) loadAtlas(); else renderAtlas(); }
   if(activeTab==='inventory') loadInventory();
   if(activeTab==='plugins') loadPlugins();
-  if(activeTab==='campaign') loadCampaign(true);
+  if(activeTab==='campaign'&&!actPending) loadCampaign(!actSettingsReady);
 });
 
 /* ── Campaign guide ── */
-let actCatalog=[], actBuild=null, actSnapshot=null, actRevision='', actLoad=null, actWriting=false;
+let actCatalog=[], actBuild=null, actSnapshot=null, actRevision='', actLoad=null;
+let actSettingsReady=false, actWrites=Promise.resolve(), actPending=0;
 const actMessage=t=>{ $('#actMessage').textContent=t; };
 async function actPost(body){
   const r=await fetch('/api/campaign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -944,9 +947,15 @@ async function readCampaign(full){
     const data=await getJSON('/api/campaign'+(full?'?catalog=1':''));
     if(full){
       actCatalog=data.catalog; actBuild=data.build;
-      const opts=$$('[data-act-opt]');
-      opts.forEach(x=>{if(x.type==='checkbox') x.checked=data.options[x.dataset.actOpt];else x.value=data.options[x.dataset.actOpt];});
-      $('#actLog').placeholder=data.defaultLog;
+      if(!actSettingsReady){
+        $$('[data-act-opt]').forEach(x=>{
+          if(x.type==='checkbox') x.checked=data.options[x.dataset.actOpt];
+          else x.value=data.options[x.dataset.actOpt];
+        });
+        $('#actLog').placeholder=data.defaultLog;
+        $('#actSettingsForm').disabled=false;
+        actSettingsReady=true;
+      }
       $('#actAtlasNotes').value=data.atlasNotes||'';
       const spec=$('#actSpec'); spec.replaceChildren();
       (actBuild?.specs||[]).forEach((item,i)=>spec.add(new Option(item.title,i)));
@@ -963,6 +972,11 @@ function renderCampaign(){
   const ru=options.language==='ru', done=new Set(completed);
   const area=view?.zone||'';
   const lines=[view?.character ? view.character+' · '+view.level+' / '+view.areaLevel+' · '+area : 'Кампания '+version];
+  lines.push(options.enabled
+    ? (view?.act ? (ru?'Подсказки включены':'Hints enabled')
+      : view?.zoneCode ? (ru?'Зона вне актов 1–4':'Area outside Acts 1–4')
+      : (ru?'Подсказки включены · ожидаем данные зоны':'Hints enabled · waiting for area data'))
+    : (ru?'Подсказки выключены':'Hints disabled'));
   if(view) lines.push(...view.lines.slice(1),view.logStatus+(view.logZone?' · '+view.logZone:''),ru
     ? 'Готовые линии: '+view.readyIds.length+' / '+view.targetIds.length
     : 'Routes ready: '+view.readyIds.length+' / '+view.targetIds.length);
@@ -972,7 +986,7 @@ function renderCampaign(){
   const entries=actCatalog.filter(s=>(act?s.act===act:view&&s.zones.includes(view.zoneCode))&&(!pointsOnly||s.points>0));
   const pointSteps=actCatalog.filter(s=>s.points>0&&(!act||s.act===act));
   $('#actPoints').textContent=pointSteps.reduce((n,s)=>n+(done.has(s.id)?s.points:0),0)+' / '+pointSteps.reduce((n,s)=>n+s.points,0)+' SP';
-  const revision=JSON.stringify([view?.character,ru,entries.map(s=>[s.id,done.has(s.id)])]);
+  const revision=JSON.stringify([view?.character,options.enabled,ru,entries.map(s=>[s.id,done.has(s.id)])]);
   if(revision===actRevision)return;
   actRevision=revision;
   const checklist=$('#actChecklist'); checklist.replaceChildren();
@@ -986,16 +1000,22 @@ function renderCampaign(){
     copy.append(heading,details); label.append(input,copy); checklist.append(label);
   }
 }
-async function actAction(body,full){
-  if(actWriting)return;
-  actWriting=true;
-  try{
-    if(actLoad)await actLoad;
-    try{ await actPost(body); actMessage('Сохранено'); }
-    catch(err){ actMessage(err.message); }
-    actRevision='';
-    await loadCampaign(full);
-  }finally{actWriting=false;}
+function actAction(body,full){
+  actPending++;
+  actWrites=actWrites.then(async()=>{
+    try{
+      if(actLoad)await actLoad;
+      try{
+        await actPost(body);
+        actMessage('Сохранено');
+      }catch(err){
+        actMessage('Не удалось сохранить. '+err.message);
+      }
+      actRevision='';
+      await loadCampaign(full);
+    }finally{actPending--;}
+  });
+  return actWrites;
 }
 function renderCampaignTree(){
   const host=$('#actTree'), spec=actBuild?.specs[Number($('#actSpec').value)];
@@ -1032,11 +1052,13 @@ function renderCampaignTree(){
   }
   host.append(svg);
 }
-$('#actSave').onclick=()=>{
-  const options={};
-  $$('[data-act-opt]').forEach(x=>options[x.dataset.actOpt]=x.type==='checkbox'?x.checked:x.value);
-  actAction({options},true);
-};
+function saveActOption(input){
+  const value=input.type==='checkbox'?input.checked:input.value;
+  actMessage('Сохраняю…');
+  return actAction({options:{[input.dataset.actOpt]:value}},false);
+}
+$$('[data-act-opt]:not(#actLog)').forEach(x=>x.onchange=()=>saveActOption(x));
+$('#actSave').onclick=()=>saveActOption($('#actLog'));
 $('#actPage').onchange=$('#actOnlyPoints').onchange=renderCampaign;
 $('#actSpec').onchange=renderCampaignTree;
 $('#actImport').onclick=async()=>{
@@ -1048,7 +1070,7 @@ $('#actImport').onclick=async()=>{
 $('#actClearBuild').onclick=()=>actAction({import:''},true);
 $('#actSaveAtlas').onclick=()=>actAction({atlasNotes:$('#actAtlasNotes').value},false);
 $('#actUnpin').onclick=()=>actAction({pin:''},false);
-setInterval(()=>{if(activeTab==='campaign'&&!actWriting)loadCampaign(false);},1500);
+setInterval(()=>{if(activeTab==='campaign'&&!actPending)loadCampaign(!actSettingsReady);},1500);
 
 /* ── polling (left rail vitals/zone/census) ── */
 async function getJSON(u){ const r=await fetch(u,{cache:'no-store'}); if(!r.ok) throw 0; return r.json(); }
@@ -1493,7 +1515,6 @@ async function tick(){
     if(activeTab==='value') pollPrices();   // keep the league/status live (prices load a few s after launch)
     if(activeTab==='inventory') loadInventory();
     if(activeTab==='plugins') loadPlugins();
-  if(activeTab==='campaign') loadCampaign(true);
     pollAuto();
   }catch(e){ setConn(false); }
 }
