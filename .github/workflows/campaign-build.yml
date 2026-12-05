@@ -47,7 +47,8 @@ jobs:
             $output = cmd.exe /d /c 'call Poe2Radar.bat < NUL'
             $exitCode = $LASTEXITCODE
             $output | Write-Host
-            if ($exitCode -ne 1 -or ($output -join "`n") -notmatch '\[EXIT\] Code: 1') {
+            $transcript = $output -join "`n"
+            if ($exitCode -ne 1 -or $transcript -notmatch '\[EXIT\] Code: 1' -or $transcript -notmatch 'Press any key') {
               throw "The launcher did not report and preserve the exit code."
             }
             if ((Get-Content 'Poe2Radar/startup.log' -Raw) -notmatch 'PoE2 not running') {
@@ -56,6 +57,7 @@ jobs:
           } finally {
             Pop-Location
           }
+          exit 0
       - uses: actions/upload-artifact@v4
         with:
           name: POE2Radar-Campaign-win-x64
