@@ -15,7 +15,7 @@ draven|G1_8|story|0|Sorrow Among Stones|Defeat Draven, pick up his key and retur
 asinia-entry|G1_7|story|0|Sorrow Among Stones|Enter the Tomb of the Consort for Asinia’s key.|Войди в гробницу супруги за ключом Асинии.|G1_9||
 asinia|G1_9|story|0|Sorrow Among Stones|Defeat Asinia, pick up her key and return to the Cemetery.|Убей Асинию, подбери ключ и вернись на кладбище.||TombBoss_ArenaFloor;Asinia|
 lachlann|G1_7|story|0|Sorrow Among Stones|Bring both keys to Lachlann, defeat him, and continue into the Hunting Grounds.|Отнеси оба ключа Лахланну, победи его и выходи к Охотничьим угодьям.|G1_11|GraveyardArena;Lachlann|
-hunting|G1_11|side|0|The Hunt Begins|Follow the optional hunt objectives in the Hunting Grounds.|Выполни цели дополнительной охоты в Охотничьих угодьях.|||
+hunting|G1_11|side|0|The Hunt Begins|Speak to Delwyn, follow the Azmeri spirit, defeat the possessed monster and report back to Delwyn.|Поговори с Делвином, проследи за духом азмери, победи одержимого монстра и вернись к Делвину.||Delwyn|
 crowbell|G1_11|bonus|2|The Crowbell|Defeat the Crowbell and use its Book of Specialisation.|Убей Гремящего ворона и используй книгу специализации.||Crowbell Start;Crowbell Arena;Crowbell|
 freythorn-entry|G1_11|bonus|0|Ominous Altars|Enter Freythorn for the permanent Spirit reward.|Зайди во Фрейторн за постоянным бонусом к духу.|G1_12||
 spirit1|G1_12|bonus|0|Ominous Altars|Finish the rituals and defeat the King in the Mists. Use the Gembloom Skull (+30 Spirit).|Заверши ритуалы и убей Короля в туманах. Используй череп (+30 к духу).||CanopyArena;King in the Mists|
@@ -59,7 +59,7 @@ spires|G2_9_1|story|0|The Trail of Corruption|Continue into the Spires of Deshar
 garukhan|G2_9_2|bonus|0|Sisters of Garukhan|Interact with the Sisters’ monument (+10% lightning resistance).|Активируй монумент Сестёр Гарухан (+10% к сопротивлению молнии).||Sisters of Garukhan|
 tor-gul|G2_9_2|story|0|The Trail of Corruption|Defeat Tor Gul, return to Asala and travel to the Dreadnought.|Убей Тор Гула, вернись к Асале и отправляйся на Дредноут.||Arena;Tor Gul|
 dreadnought|G2_town|story|0|The Trail of Corruption|Use the Desert Map to board the Dreadnought.|Выбери Дредноут на карте пустыни.|G2_11;G2_12||tor-gul
-jamanra|G2_11;G2_12;G2_12_1;G2_12_2|story|0|The Trail of Corruption|Push through the decks, defeat Jamanra and speak to the Hooded One.|Пройди по палубам, убей Джаманру и поговори с Незнакомцем в капюшоне.|G3_1|The Faridun Throne;Jamanra|
+jamanra|G2_11;G2_12|story|0|The Trail of Corruption|Push through the decks, defeat Jamanra and speak to the Hooded One.|Пройди по палубам, убей Джаманру и поговори с Незнакомцем в капюшоне.|G3_1|The Faridun Throne;Jamanra|
 skull-titan|ExpeditionSubArea_Kalguur_Act2|side|0|The Runeseeker|Explore the Skull of the Titan Expedition branch.|Исследуй ветку Экспедиции «Череп титана».|||
 marsh|G3_1|story|0|Legacy of the Vaal|Cross the marsh to the encampment.|Перейди болота и доберись до лагеря зиккурата.|G3_town||
 campfire|G3_1|side|0|Orok Campfire|Pick up the Lesser Jeweller’s Orb if you pass Orok’s campfire.|Подбери малую сферу златокузнеца, если будешь у костра Орока.||Orok Campfire|
@@ -97,7 +97,7 @@ chambers|G3_16|story|0|Legacy of the Vaal|Enter the Black Chambers.|Входи �
 doryani|G3_17|story|0|Legacy of the Vaal|Defeat Doryani and take the campaign passage to Kingsmarch.|Убей Дориани и отправляйся в Кингсмарш.|G4_town|Doryani;Arena|
 refuge|ExpeditionSubArea_Kalguur_Act3|side|0|The Runeseeker|Explore the Mystic Refuge Expedition branch.|Исследуй ветку Экспедиции «Таинственное убежище».|||
 kamasa|G3_15|side|0|Library of Kamasa|Explore the branch and return to the campaign route when ready.|Исследуй библиотеку и возвращайся на сюжетный маршрут.|||
-tribal|G3_town|side|0|Tribal Vengeance|Check Servi’s quest turn-in and any remaining optional jungle objectives.|Проверь сдачу задания у Серви и оставшиеся побочные цели в джунглях.|||
+tribal|G3_town|side|0|Tribal Vengeance|Give Ignagduk’s Ghastly Spear to Servi and take the quest reward.|Отдай жуткое копьё Игнагдук Серви и забери награду за квест.||Servi|
 ancient|IncursionHub|side|0|Ancient Beacons|Follow the Vaal Ruins quest tracker for the optional beacon objectives.|Следуй журналу задания в руинах ваал для побочных целей с маяками.|||
 charter|G4_town|story|0|The Search|Speak to the Hooded One and Makoru. Give Makoru the Boat Charter to unlock island travel.|Поговори с Незнакомцем и Макору. Отдай Макору грамоту для плаваний между островами.|||
 kin|G4_town|story|0|Land of the Kin|Sail to Isle of Kin. Check the quest journal for the current weapon piece or rescue objective.|Отправляйся на Остров рода. Проверь в журнале, нужно ли искать часть оружия или пленника.|G4_1_1||charter
@@ -109,26 +109,28 @@ whakapanu|G4_town|story|0|Whakapanu Island|Sail to Whakapanu and go through the 
 shark|G4_3_1|bonus|0|Great White One|Kill Great White One, take the fin and trade it to Kaimana for a permanent bonus.|Убей Большую белую акулу и отдай плавник Каймане за постоянный бонус.||Boss - Shark;Great White One|
 singing|G4_3_1|story|0|Whakapanu Island|Find the Singing Caverns entrance.|Найди вход в Поющие пещеры.|G4_3_2||
 diamora|G4_3_2|story|0|Whakapanu Island|Defeat Diamora and collect the main objective and Humming Pearl if offered.|Убей Диамору, забери сюжетную цель и жемчужину, если она доступна.||Boss - Siren;Diamora;Humming Pearl|
+siren-pearl|G4_3_2|side|0|Siren Pearl|Pick up the pearl after Diamora and check the Beckoning Clam for the amulet reward.|После Диаморы подбери жемчужину и проверь манящую раковину, чтобы забрать амулет.||Humming Pearl;Beckoning Clam|
 prison|G4_town|story|0|Abandoned Prison|Sail to the Abandoned Prison for its current story objective.|Отправляйся в Заброшенную тюрьму за сюжетной целью.|G4_5_1||charter
 solitary|G4_5_1|story|0|Abandoned Prison|Find the lower entrance to Solitary Confinement.|Найди спуск в Одиночную камеру.|G4_5_2|Dungeon entrance down|
 prisoner|G4_5_2|story|0|Abandoned Prison|Defeat the Prisoner and claim the story objective. Look for the key in the prison.|Убей Узника и забери сюжетную цель. Ищи ключ в тюрьме.||Boss;Warden office|
 justice|G4_5_1;G4_5_2|bonus|0|Goddess of Justice|Use the key to reach the Goddess of Justice and choose a flask recovery bonus.|Открой ключом путь к Богине правосудия и выбери бонус восстановления от флаконов.||Flask buff|
 kedge|G4_town|bonus|0|Dark Mists|Sail to Kedge Bay for the Journey’s End passive points.|Плыви в бухту Кедж за пассивными очками в Конце пути.|G4_2_1||charter
 journey|G4_2_1|bonus|0|Dark Mists|Enter Journey’s End. Pick up the torn map piece in Kedge Bay for Plunder’s Point.|Войди в Конец пути. Подбери обрывок карты в бухте для Мыса добычи.|G4_2_2||
-hartlin|G4_2_2|bonus|2|Captain Hartlin|Defeat Captain Hartlin, free Freya Hartlin and claim the passive points.|Убей капитана Хартлина, освободи Фрею и забери очки пассивных умений.||Captain Hartlin|
+hartlin|G4_2_2|bonus|0|Captain Hartlin|Defeat Captain Hartlin and take the Verisium to Dannig in Kingsmarch for the spikes.|Убей капитана Хартлина и отнеси веризий Даннигу в Кингсмарш, чтобы получить шипы.||Captain Hartlin|
+freya|G4_2_2|bonus|2|Dark Mists: Freya and Omniphobia|Return with Dannig’s spikes, free Freya at the Karui totems, beat Omniphobia, then claim the points from Tujen.|Вернись с шипами Даннига, освободи Фрею у тотемов каруи, убей Омнифобию и забери очки у Туджена.||Freya Hartlin;Omniphobia|hartlin
 hinekora|G4_town|bonus|0|Eye of Hinekora|Once Matiki is rescued, sail to the Eye of Hinekora for mana, tattoos and passive points.|После спасения Матики плыви в Око Хинекоры за маной, татуировками и очками.|G4_4_1||charter
 navali|G4_4_1|bonus|0|Navali’s Rest|Pay your respects at Navali’s Rest (+5% maximum mana).|Почти память Навали (+5% к максимуму маны).||Pay respects|
 halls|G4_4_1|bonus|0|Halls of the Dead|Continue to the Halls of the Dead.|Войди в Залы мёртвых.|G4_4_2|Hall of the dead|
-yama|G4_4_2|bonus|2|Yama the White|Defeat Yama the White and claim the two passive points.|Убей Яму Белого и забери два очка пассивных умений.||Boss - Yama;Yama|
+yama|G4_4_2|bonus|0|Yama the White|Defeat Yama the White, take the Silver Coin to Navali and enter the Trial of the Ancestors.|Убей Яму Белого, отдай серебряную монету Навали и войди на Испытание предков.|G4_4_3|Boss - Yama;Yama|
 tawhoa|G4_4_2|bonus|0|Tawhoa’s Test|Complete Tawhoa’s test. Choose Dexterity or Lightning Resistance.|Пройди испытание Тавхоа. Выбери ловкость или сопротивление молнии.||3 Test Areas|
 tasalio|G4_4_2|bonus|0|Tasalio’s Test|Complete Tasalio’s test. Choose Intelligence or Cold Resistance.|Пройди испытание Тасалио. Выбери интеллект или сопротивление холоду.||3 Test Areas|
 ngamahu|G4_4_2|bonus|0|Ngamahu’s Test|Complete Ngamahu’s test. Choose Strength or Fire Resistance.|Пройди испытание Нгамаху. Выбери силу или сопротивление огню.||3 Test Areas|
-ancestors|G4_4_3|side|0|Trial of the Ancestors|Follow the tournament quest and collect its optional rewards.|Пройди задание турнира предков и забери его награды.|||
+ancestors|G4_4_3|bonus|2|Trial of the Ancestors|Speak to Navali beyond the Halls of the Dead and use the Tattoo of Hinekora for +2 passive points.|Поговори с Навали за Залами мёртвых и используй татуировку Хинекоры ради двух пассивных очков.|||
 torn-kin|G4_1_1|side|0|The Runeseeker|Find the torn map piece on Isle of Kin.|Найди обрывок карты на Острове рода.||Treasure map|
 torn-shrike|G4_7|side|0|The Runeseeker|Pick up the torn map piece on Shrike Island.|Подбери обрывок карты на острове Сорокопута.||Map piece|
 torn-whakapanu|G4_3_1|side|0|The Runeseeker|Pick up the torn map piece on Whakapanu Island.|Подбери обрывок карты на Вакапану.|||
 torn-kedge|G4_2_1|side|0|The Runeseeker|Search Kedge Bay for the fourth torn map piece.|Обыщи бухту Кедж в поисках обрывка карты.||deadman chest|
-plunder|G4_town|side|0|The Runeseeker|Hand Makoru all four torn map pieces to unlock Plunder’s Point.|Отдай Макору четыре обрывка карты, чтобы открыть Мыс добычи.|G4_13||
+plunder|G4_town|side|0|The Runeseeker|Bring the four map pieces to Dannig, then speak to Makoru to sail to Plunder’s Point.|Отнеси четыре обрывка карты Даннигу, затем поговори с Макору, чтобы отплыть на Мыс добычи.|G4_13||
 plunder-vault|G4_13|side|0|The Runeseeker|Follow Dannig’s Expedition and search the Runic Vault for the Verisium unlock.|Пройди Экспедицию Даннига и обыщи Рунное хранилище для открытия веризия.|||
 arastas|G4_town|story|0|Utopia|After obtaining all three weapon pieces and rescuing Matiki, sail to Arastas.|Собери три части оружия, спаси Матики и отправляйся в Арастас.|G4_8a;G4_8b||krutog;shrike-boss;diamora;prisoner
 torvian|G4_8a;G4_8b|story|0|Utopia|Follow the missionary, disable the shield and beat Torvian to reach the Excavation.|Следуй за миссионером, отключи щит и победи Торвиана для входа на Раскопки.|G4_10|Torvian;Boss|

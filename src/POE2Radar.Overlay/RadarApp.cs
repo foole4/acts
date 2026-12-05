@@ -1247,7 +1247,8 @@ public sealed class RadarApp : IDisposable
         var campaignSettings = _campaign.Options;
         var campaignView = worldFresh && campaignSettings.Enabled && _campaign.View is { } actView
             && actView.AreaHash == _areaHash ? actView : null;
-        var campaignRoutes = campaignSettings.Routes && campaignView is { Act: > 0 };
+        var campaignRoutes = campaignSettings.Enabled && campaignSettings.Routes
+            && (!worldFresh || CampaignGuide.ActOf(snap.AreaCode) > 0);
         if (worldFresh && !campaignRoutes)
             selectedPaths = ProvisionalRun(selectedPaths, _plugins.Route.ActiveId, player, entities, landmarks);
         var legend = worldFresh ? snap.Legend : (IReadOnlyList<LegendEntry>)Array.Empty<LegendEntry>();
@@ -1335,8 +1336,9 @@ public sealed class RadarApp : IDisposable
             list.Add(new SelectedPath("exit", 1, exitLine));
             selectedPaths = list;
         }
-        if (campaignRoutes && campaignView is not null)
-            selectedPaths = selectedPaths.Where(p => campaignView.TargetIds.Contains(p.Id)).ToArray();
+        if (campaignRoutes)
+            selectedPaths = campaignView is null ? Array.Empty<SelectedPath>()
+                : selectedPaths.Where(p => campaignView.TargetIds.Contains(p.Id)).ToArray();
 
         // "Always show" draws the overlay even when PoE2 isn't focused (for dashboard calibration).
         var drawActive = realActive || _settings.AlwaysShowOverlay;
