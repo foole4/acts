@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using POE2Radar.Core.Game;
 using POE2Radar.Overlay.Config;
+using POE2Radar.Overlay.Campaign;
 
 namespace POE2Radar.Overlay.Web;
 
@@ -69,6 +70,7 @@ public sealed class ApiServer : IDisposable
     private readonly Func<object>? _map;
     private readonly PointMarkStore? _points;
     private volatile bool _running;
+    internal CampaignGuide? Campaign { get; init; }
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
@@ -273,6 +275,10 @@ public sealed class ApiServer : IDisposable
                 }
                 break;
             }
+
+            case "/api/campaign":
+                HandleCampaign(ctx, q["catalog"] == "1");
+                break;
 
             case "/api/nav":
             {
@@ -1037,6 +1043,57 @@ public sealed class ApiServer : IDisposable
         v = 0; return false;
     }
 
+
+    private sealed record CampaignCommand(CampaignOptionsUpdate? Options, string? Character, string? Step,
+        bool? Done, string? Import, string? AtlasNotes, string? Pin);
+
+    private void HandleCampaign(HttpListenerContext ctx, bool catalog)
+    {
+        void Reply(int status, object value) => Write(ctx, status, JsonSerializer.Serialize(value, Json));
+        if (Campaign is not { } campaign) { Reply(404, new { error = "Campaign is unavailable." }); return; }
+        if (ctx.Request.HttpMethod == "GET") { Reply(200, campaign.Dashboard(catalog)); return; }
+        if (ctx.Request.HttpMethod != "POST") { Reply(405, new { error = "Use GET or POST." }); return; }
+        if (!IsLoopbackHost(ctx.Request) || !ctx.Request.IsLocal
+            || ctx.Request.Headers["Sec-Fetch-Site"] is "cross-site" or "same-site")
+        {
+            Reply(403, new { error = "Use the local radar dashboard." });
+            return;
+        }
+        const int maxBody = 1024 * 1024;
+        if (!string.Equals(ctx.Request.ContentType?.Split(';')[0].Trim(), "application/json", StringComparison.OrdinalIgnoreCase)
+            || ctx.Request.ContentLength64 > maxBody)
+        {
+            Reply(400, new { error = "Send a JSON request smaller than 1 MiB." });
+            return;
+        }
+        try
+        {
+            using var body = new MemoryStream();
+            Span<byte> buffer = stackalloc byte[4096];
+            int count;
+            while ((count = ctx.Request.InputStream.Read(buffer)) > 0)
+            {
+                if (body.Length + count > maxBody) throw new ArgumentException("Send a JSON request smaller than 1 MiB.");
+                body.Write(buffer[..count]);
+            }
+            body.Position = 0;
+            var command = JsonSerializer.Deserialize<CampaignCommand>(body, Json)
+                ?? throw new ArgumentException("Empty campaign request.");
+            if (command.Options is { } options) campaign.SetOptions(options);
+            else if (command.Step is { } step && command.Done is { } done) campaign.SetCompleted(command.Character ?? "", step, done);
+            else if (command.Import is { } export)
+                campaign.SaveBuild(export.Length == 0 ? null : BuildPlan.Import(export));
+            else if (command.AtlasNotes is not null || command.Pin is not null) campaign.SetBuildNotes(command.AtlasNotes, command.Pin);
+            else throw new ArgumentException("Unknown campaign request.");
+            Reply(200, new { ok = true });
+        }
+        catch (Exception ex) when (ex is ArgumentException or FormatException or JsonException or IOException
+            or HttpRequestException or OperationCanceledException or System.Xml.XmlException or InvalidOperationException
+            or KeyNotFoundException or UnauthorizedAccessException)
+        {
+            Reply(400, new { error = ex is OperationCanceledException ? "Build import timed out." : ex.Message });
+        }
+    }
 
     private static bool IsLoopbackHost(HttpListenerRequest req)
     {

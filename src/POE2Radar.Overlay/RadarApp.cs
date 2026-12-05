@@ -4,6 +4,7 @@ using NumVec2 = System.Numerics.Vector2;
 using POE2Radar.Core;
 using POE2Radar.Core.Game;
 using POE2Radar.Overlay.Config;
+using POE2Radar.Overlay.Campaign;
 using POE2Radar.Overlay.Input;
 using POE2Radar.Overlay.Native;
 using POE2Radar.Overlay.Navigation;
@@ -40,6 +41,10 @@ public sealed class RadarApp : IDisposable
     private readonly OverlayRenderer _renderer;
     private readonly ApiServer _api;
     private readonly RadarSettings _settings;
+    private readonly CampaignGuide _campaign;
+    private nint _campaignPlayer;
+    private string _campaignCharacter = "";
+    private bool _campaignRoutes;  // world-thread selection override
     private readonly HiddenEntities _hidden;
     private readonly WatchedEntities _watched;
     private readonly LandmarkPatterns _landmarkPatterns;
@@ -265,6 +270,7 @@ public sealed class RadarApp : IDisposable
     private List<SelectedPath> _selectedPaths = new();                   // one route per selected target (from trackers)
     private volatile RouteLines? _routeLines;                            // published the moment a path is ready, ahead of the slow memory walk
     private long _routeArea;
+    private long _routeAreaGeneration;
     private int _warmW, _warmH;
     private bool _selectionCapWarned;                                    // log the "cap reached" notice once
     private nint _navTargetsArea = -1;                                   // AreaInstance the auto-nav was applied for
@@ -288,6 +294,7 @@ public sealed class RadarApp : IDisposable
         _process = process;
         _reader = reader;
         _settings = RadarSettings.Load();
+        _campaign = new CampaignGuide(ConfigDir, process.ModulePath);
         _autoFlask = _settings.AutoFlaskEnabled;   // restore the persisted F8 state (default ON)
         Console.WriteLine($"Settings: {RadarSettings.FilePath}");
         Console.WriteLine($"Entity names: {EntityNameResolver.Shared.Count} mappings; zones: {ZoneGuide.Shared.Count}");
@@ -564,7 +571,7 @@ public sealed class RadarApp : IDisposable
         Console.WriteLine($"Hidden entities: {_hidden.Count} pattern(s); display rules: {_displayRules.Count}; known mods: {_modCatalog.Count}");
         _api = new ApiServer(() => _state, _settings, GetNavSelection, ToggleNavTarget, ClearNavSelection,
                              _hidden, _displayRules, _landmarkStore, CurrentTilePaths, () => _modCatalog.All, PricesJson, AtlasJson, SetAtlasSelection,
-                             SetAtlasHighlight, VersionJson, InventoryJson, PluginsJson, SavePlugins, MapJson, _points, _settings.ApiPort);
+                             SetAtlasHighlight, VersionJson, InventoryJson, PluginsJson, SavePlugins, MapJson, _points, _settings.ApiPort) { Campaign = _campaign };
         try { _api.Start(); Console.WriteLine($"API on http://localhost:{_settings.ApiPort} (dashboard at /)"); }
         catch (Exception ex) { Console.Error.WriteLine($"API server disabled: {ex.Message}"); }
         Console.WriteLine("Hotkeys: F6=add nearest path target  F7=clear path targets  "
@@ -722,6 +729,7 @@ public sealed class RadarApp : IDisposable
     private void PublishEmptyWorld()
     {
         if (!ReferenceEquals(_world, WorldSnapshot.Empty)) _world = WorldSnapshot.Empty;
+        _campaign.HideView();
         if (!ReferenceEquals(_atlasRender, AtlasRender.Closed))
         {
             _atlasRender = AtlasRender.Closed;
@@ -1236,7 +1244,12 @@ public sealed class RadarApp : IDisposable
         IReadOnlyList<SelectedPath> selectedPaths = worldFresh
             ? liveLines != null && liveLines.Area == _areaHash ? liveLines.Paths : snap.SelectedPaths
             : Array.Empty<SelectedPath>();
-        if (worldFresh)
+        var campaignSettings = _campaign.Options;
+        var campaignView = worldFresh && campaignSettings.Enabled && _campaign.View is { } actView
+            && actView.AreaHash == _areaHash ? actView : null;
+        var campaignRoutes = campaignSettings.Enabled && campaignSettings.Routes
+            && (!worldFresh || CampaignGuide.ActOf(snap.AreaCode) > 0);
+        if (worldFresh && !campaignRoutes)
             selectedPaths = ProvisionalRun(selectedPaths, _plugins.Route.ActiveId, player, entities, landmarks);
         var legend = worldFresh ? snap.Legend : (IReadOnlyList<LegendEntry>)Array.Empty<LegendEntry>();
         var hpTargets = worldFresh ? (IReadOnlyList<HpBarTarget>)_hpFrame : Array.Empty<HpBarTarget>();
@@ -1252,7 +1265,7 @@ public sealed class RadarApp : IDisposable
             ex.Open, ex.Summary, ex.Offered, ex.Wanted, ex.HaveQty, ex.FillNote);
 
         var realActive = GameIsForeground();
-        _plugins.PrepareRoute(selectedPaths, terrain, playerWorld);
+        _plugins.PrepareRoute(campaignRoutes ? Array.Empty<SelectedPath>() : selectedPaths, terrain, playerWorld);
         List<string> pickedIds;
         lock (_navLock) pickedIds = new List<string>(_selectedIds);
         var pickedSet = new HashSet<string>(pickedIds);
@@ -1280,49 +1293,53 @@ public sealed class RadarApp : IDisposable
             Atlas = _atlas,
             Nav = navPicks,
         });
-        if (_plugins.FollowerLine is { Length: > 1 } followLine)
+        if (!campaignRoutes && _plugins.FollowerLine is { Length: > 1 } followLine)
         {
             var merged = new List<SelectedPath>(selectedPaths.Count + 1);
             merged.AddRange(selectedPaths);
             merged.Add(new SelectedPath("follower", 3, followLine));
             selectedPaths = merged;
         }
-        if (_plugins.SignLine is { Length: > 1 } signLine)
+        if (!campaignRoutes && _plugins.SignLine is { Length: > 1 } signLine)
         {
             var list = selectedPaths as List<SelectedPath> ?? new List<SelectedPath>(selectedPaths);
             list.Add(new SelectedPath("signs", 5, signLine));
             selectedPaths = list;
         }
-        if (_plugins.LootLine is { Length: > 1 } lootLine)
+        if (!campaignRoutes && _plugins.LootLine is { Length: > 1 } lootLine)
         {
             var list = selectedPaths as List<SelectedPath> ?? new List<SelectedPath>(selectedPaths);
             list.Add(new SelectedPath("loot", 6, lootLine));
             selectedPaths = list;
         }
-        if (_plugins.CleanLine is { Length: > 1 } cleanLine)
+        if (!campaignRoutes && _plugins.CleanLine is { Length: > 1 } cleanLine)
         {
             var list = selectedPaths as List<SelectedPath> ?? new List<SelectedPath>(selectedPaths);
             list.Add(new SelectedPath("clean", 4, cleanLine));
             selectedPaths = list;
         }
-        if (_plugins.MapLine is { Length: > 1 } mapLine)
+        if (!campaignRoutes && _plugins.MapLine is { Length: > 1 } mapLine)
         {
             var list = selectedPaths as List<SelectedPath> ?? new List<SelectedPath>(selectedPaths);
             list.Add(new SelectedPath("maps", 2, mapLine));
             selectedPaths = list;
         }
-        if (_plugins.AutoLine is { Length: > 1 } autoLine)
+        if (!campaignRoutes && _plugins.AutoLine is { Length: > 1 } autoLine)
         {
             var list = selectedPaths as List<SelectedPath> ?? new List<SelectedPath>(selectedPaths);
             list.Add(new SelectedPath("auto", 7, autoLine));
             selectedPaths = list;
         }
-        if (_plugins.ExitLine is { Length: > 1 } exitLine)
+        if (!campaignRoutes && _plugins.ExitLine is { Length: > 1 } exitLine)
         {
             var list = selectedPaths as List<SelectedPath> ?? new List<SelectedPath>(selectedPaths);
             list.Add(new SelectedPath("exit", 1, exitLine));
             selectedPaths = list;
         }
+        if (campaignRoutes)
+            selectedPaths = campaignView is null ? Array.Empty<SelectedPath>()
+                : selectedPaths.Where(p => campaignView.TargetIds.Contains(p.Id)).ToArray();
+
         // "Always show" draws the overlay even when PoE2 isn't focused (for dashboard calibration).
         var drawActive = realActive || _settings.AlwaysShowOverlay;
         var atlasProj = AtlasProjection(); // resolution-correct (auto from window height) or manual calib
@@ -1417,7 +1434,8 @@ public sealed class RadarApp : IDisposable
             ExchangePanelX: ex.Open ? ex.PanelX : 0f,
             ExchangePanelY: ex.Open ? ex.PanelY : 0f,
             ExchangeCollapsed: ex.Open && ex.Collapsed,
-            RouteRunId: _plugins.Route.ActiveId);
+            RouteRunId: campaignRoutes ? "" : _plugins.Route.ActiveId,
+            CampaignLines: inGame && drawActive ? _campaign.HudLines(_areaHash, ar.Open) : null);
         // The overlay is only visible while PoE2 is foreground (Render draws nothing otherwise). Skip
         // the whole draw + UpdateLayeredWindow blit when unfocused — but render once on the focus-loss
         // transition so the last visible frame is cleared rather than left frozen on screen.
@@ -1451,6 +1469,8 @@ public sealed class RadarApp : IDisposable
             _planTerrain = null;
             _doorSource = null;
             _routeLines = null;
+            _trackers.Clear();
+            _routeAreaGeneration++;
             _lastAreaInstance = areaInstance;
         }
         var areaHash = _live.AreaHash(areaInstance);
@@ -1565,11 +1585,20 @@ public sealed class RadarApp : IDisposable
         // entity would otherwise keep resolving, so the route would keep pathing to it.
         PruneCompletedTargets();
 
+        if (_campaignPlayer != localPlayer || _campaignCharacter.Length == 0)
+        {
+            _campaignPlayer = localPlayer;
+            _campaignCharacter = _live.PlayerName(localPlayer);
+        }
+        _campaign.Tick(areaHash, areaCode, _campaignCharacter, _charLevel, areaLevel, _navTargets, MaxSelectedTargets);
+        _campaignRoutes = _campaign.Options.Routes && _campaign.View is { Act: > 0 };
+
         // Per-tick route maintenance (draw-only, NO A* on this thread). For each selected
         // target: cheaply advance its cursor; fire a BACKGROUND replan only on a real trigger.
         // Then drain finished routes and rebuild _selectedPaths from the trackers' cursors.
         UpdatePlanningGrid();
         MaintainRoutes(player);
+        if (_campaignRoutes) _campaign.PublishRoutes(_selectedPaths);
 
         // Label scan and panel reads are the slow memory walks. The route worker is already running
         // by the time they start, and the next tick publishes a finished path before them.
@@ -2324,6 +2353,9 @@ public sealed class RadarApp : IDisposable
     /// way every reader observes the selection without holding the lock during its work.</summary>
     private List<string> SnapshotSelection()
     {
+        if (_campaignRoutes)
+            return _campaign.View is { } view && view.AreaHash == _routeArea
+                ? new List<string>(view.TargetIds) : [];
         lock (_navLock) return new List<string>(_selectedIds);
     }
 
@@ -2410,7 +2442,7 @@ public sealed class RadarApp : IDisposable
             if (r.TargetId == _plugins.MapChase.Id) { _plugins.MapChase.Accept(r); continue; }
             if (r.TargetId == _plugins.AutoChase.Id) { _plugins.AutoChase.Accept(r); continue; }
             if (r.TargetId == _plugins.ExitChase.Id) { _plugins.ExitChase.Accept(r); continue; }
-            if (!_trackers.TryGetValue(r.TargetId, out var tracker)) continue;
+            if (r.AreaGeneration != _routeAreaGeneration || !_trackers.TryGetValue(r.TargetId, out var tracker)) continue;
             tracker.ApplyResult(r.Waypoints, new NumVec2(r.Goal.x, r.Goal.y));
         }
     }
@@ -2500,7 +2532,7 @@ public sealed class RadarApp : IDisposable
         var player = _worldPlayer;   // the world tick's current player (this all runs on the world thread)
         tracker.MarkReplanRequested(player);
         _replanner.Enqueue(new BackgroundReplanner.Request(
-            id, terrain, ((int)player.X, (int)player.Y), ((int)goal.X, (int)goal.Y)));
+            id, terrain, ((int)player.X, (int)player.Y), ((int)goal.X, (int)goal.Y), _routeAreaGeneration));
     }
 
     /// <summary>Rebuild <see cref="_selectedPaths"/> from the trackers' CurrentPoints, each colored by

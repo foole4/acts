@@ -135,11 +135,29 @@ public sealed class OverlayRenderer : IDisposable
                 DrawLootTags(rt, ctx);                 // value chips on the game's own loot tags (screen-space)
                 DrawHoverPrice(rt, ctx);               // price chip beside the hovered item's tooltip (screen-space)
                 DrawMonolithPanel(rt, ctx);            // nearby-monolith reward list (screen-space)
+                if (!ctx.ExchangeOpen || ctx.ExchangeOffered is not { Count: > 0 }) DrawCampaign(rt, ctx);
                 DrawCurrencyExchange(rt, ctx);         // currency-exchange order-book depth panel (top-right, screen-space)
             }
         }
         finally { rt.EndDraw(); }
         _window.Present();
+    }
+
+    private void DrawCampaign(ID2D1RenderTarget rt, RenderContext ctx)
+    {
+        if (ctx.CampaignLines is not { Count: > 0 } lines) return;
+        const float margin = 16f, pad = 12f, titleHeight = 23f, rowHeight = 37f;
+        var width = Math.Min(440f, ctx.WindowWidth * .42f);
+        if (width < 180f) return;
+        var x = ctx.WindowWidth - width - margin;
+        var height = pad * 2f + titleHeight + rowHeight * (lines.Count - 1);
+        rt.FillRectangle(new Rect(x, margin, x + width, margin + height), _bPanel!);
+        rt.FillRectangle(new Rect(x, margin, x + 3f, margin + height), _bLandmark!);
+        var y = margin + pad;
+        rt.DrawText(lines[0], _tf!, new Rect(x + pad, y, x + width - pad, y + titleHeight), _bLandmark!, DrawTextOptions.Clip);
+        y += titleHeight;
+        for (var i = 1; i < lines.Count; i++, y += rowHeight)
+            rt.DrawText(lines[i], _tf!, new Rect(x + pad, y, x + width - pad, y + rowHeight), _bText!, DrawTextOptions.Clip);
     }
 
     /// <summary>The F10 atlas route: the shortest path (through the node connection graph) from the player's

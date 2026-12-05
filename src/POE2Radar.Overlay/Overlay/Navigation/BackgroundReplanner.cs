@@ -22,12 +22,12 @@ public sealed class BackgroundReplanner : IDisposable
     /// <summary>A replan request: plan a route for <paramref name="TargetId"/> from start to goal on a
     /// snapshotted (immutable) terrain grid.</summary>
     public readonly record struct Request(
-        string TargetId, Poe2Live.TerrainData Terrain, (int x, int y) Start, (int x, int y) Goal);
+        string TargetId, Poe2Live.TerrainData Terrain, (int x, int y) Start, (int x, int y) Goal, long AreaGeneration = 0);
 
     /// <summary>A finished route: the smoothed waypoints for <paramref name="TargetId"/> toward
     /// <paramref name="Goal"/>.</summary>
     public readonly record struct Result(
-        string TargetId, (float x, float y) Goal, IReadOnlyList<(int x, int y)> Waypoints);
+        string TargetId, (float x, float y) Goal, IReadOnlyList<(int x, int y)> Waypoints, long AreaGeneration = 0);
 
     // Only the worker thread ever touches this planner → its A* buffers are never used concurrently.
     private readonly PathPlanner _planner = new();
@@ -107,7 +107,7 @@ public sealed class BackgroundReplanner : IDisposable
                             continue;
                         }
                         var waypoints = _planner.Plan(req.Terrain, req.Start, req.Goal);
-                        _results.Enqueue(new Result(req.TargetId, (req.Goal.x, req.Goal.y), waypoints));
+                        _results.Enqueue(new Result(req.TargetId, (req.Goal.x, req.Goal.y), waypoints, req.AreaGeneration));
                     }
                     catch (Exception ex)
                     {
@@ -115,7 +115,7 @@ public sealed class BackgroundReplanner : IDisposable
                         // tracker clears its in-flight flag.
                         Console.Error.WriteLine($"Replan failed for {req.TargetId}: {ex.Message}");
                         _results.Enqueue(new Result(req.TargetId, (req.Goal.x, req.Goal.y),
-                            Array.Empty<(int, int)>()));
+                            Array.Empty<(int, int)>(), req.AreaGeneration));
                     }
                 }
             }

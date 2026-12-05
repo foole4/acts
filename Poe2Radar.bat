@@ -1,59 +1,98 @@
 @echo off
-setlocal EnableExtensions
+setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
-cd /d "%~dp0"
 
-rem Reading another process needs an elevated token. Re-launch this file as admin.
-net session >nul 2>&1
-if errorlevel 1 (
-    echo Requesting administrator rights...
-    powershell -NoProfile -Command "Start-Process -FilePath \"%~f0\" -ArgumentList \"%~1\" -Verb RunAs"
-    exit /b
+set "RADAR_LAUNCHER=%~f0"
+set "RADAR_ROOT=%~dp0"
+set "RADAR_OUT=%RADAR_ROOT%Poe2Radar"
+set "RADAR_EXE=%RADAR_OUT%\POE2Radar.Overlay.exe"
+set "RADAR_PROJECT=%RADAR_ROOT%src\POE2Radar.Overlay\POE2Radar.Overlay.csproj"
+set "RADAR_BUILD_LOG=%RADAR_OUT%\build.log"
+set "RADAR_STARTUP_LOG=%RADAR_OUT%\startup.log"
+set "RADAR_PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+set "RADAR_MODE=run"
+if /I "%~1"=="build" set "RADAR_MODE=build"
+if /I "%~1"=="rebuild" set "RADAR_MODE=build"
+
+if not exist "%RADAR_PS%" (
+    echo [ERROR] Windows PowerShell was not found: "%RADAR_PS%"
+    set "RADAR_EXIT=1"
+    goto :finish
 )
 
-set "OUT=%~dp0Poe2Radar"
-set "EXE=%OUT%\POE2Radar.Overlay.exe"
+"%RADAR_PS%" -NoProfile -Command "if ([Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { exit 0 }; exit 5"
+if "%ERRORLEVEL%"=="5" goto :elevate
+if not "%ERRORLEVEL%"=="0" (
+    echo [ERROR] Could not check administrator rights.
+    set "RADAR_EXIT=1"
+    goto :finish
+)
 
-if /I "%~1"=="build" set "FORCE=1"
-if /I "%~1"=="rebuild" set "FORCE=1"
+call :main
+set "RADAR_EXIT=%ERRORLEVEL%"
+goto :finish
 
-if not exist "%OUT%" mkdir "%OUT%"
+:elevate
+if /I "%~2"=="elevated" (
+    echo [ERROR] Administrator rights are still unavailable. Run this file as administrator.
+    set "RADAR_EXIT=5"
+    goto :finish
+)
+echo [UAC] Waiting for administrator approval...
+"%RADAR_PS%" -NoProfile -Command "try { $argsForCmd = '/d /k ' + [char]34 + [char]34 + $env:RADAR_LAUNCHER + [char]34 + ' ' + $env:RADAR_MODE + ' elevated' + [char]34; Start-Process -FilePath $env:ComSpec -ArgumentList $argsForCmd -Verb RunAs -ErrorAction Stop; exit 0 } catch { Write-Host $_ -ForegroundColor Red; exit 5 }"
+if not errorlevel 1 exit /b 0
+echo [ERROR] Could not open the administrator console.
+set "RADAR_EXIT=5"
+goto :finish
 
-if defined FORCE goto :publish
-if exist "%EXE%" goto :run
+:main
+cd /d "%RADAR_ROOT%" || exit /b 1
+if not exist "%RADAR_OUT%\" mkdir "%RADAR_OUT%"
+if not exist "%RADAR_OUT%\" (
+    echo [ERROR] Could not create "%RADAR_OUT%".
+    exit /b 1
+)
+if /I "%RADAR_MODE%"=="build" goto :publish
+if exist "%RADAR_EXE%" goto :run
 
 :publish
-where dotnet >nul 2>&1
-if errorlevel 1 (
-    echo .NET 10 SDK was not found. Install it, then run this file again.
-    echo https://dotnet.microsoft.com/download/dotnet/10.0
-    pause
+if not exist "%RADAR_PROJECT%" (
+    echo [ERROR] Project file is missing: "%RADAR_PROJECT%"
+    echo Place this batch file next to the src folder in the extracted repository.
     exit /b 1
 )
-
-echo Building into Poe2Radar (first launch, or the "build" argument)...
-dotnet publish "%~dp0src\POE2Radar.Overlay\POE2Radar.Overlay.csproj" ^
-    -c Release -r win-x64 --self-contained true ^
-    -p:PublishSingleFile=true ^
-    -p:IncludeNativeLibrariesForSelfExtract=true ^
-    -p:DebugType=none -p:DebugSymbols=false ^
-    -o "%OUT%"
+where dotnet.exe >nul 2>&1
 if errorlevel 1 (
-    echo Build failed.
-    pause
+    echo [ERROR] dotnet.exe was not found. Install the .NET 10 SDK.
+    echo https://dotnet.microsoft.com/download/dotnet/10.0
     exit /b 1
+)
+echo [BUILD] Publishing Windows x64...
+echo [BUILD] Log: "%RADAR_BUILD_LOG%"
+"%RADAR_PS%" -NoProfile -Command "$ErrorActionPreference = 'Continue'; & dotnet.exe publish $env:RADAR_PROJECT -c Release -r win-x64 --self-contained true '-p:PublishSingleFile=true' '-p:IncludeNativeLibrariesForSelfExtract=true' '-p:DebugType=none' '-p:DebugSymbols=false' -o $env:RADAR_OUT 2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath $env:RADAR_BUILD_LOG -ErrorAction Stop; if ($null -eq $LASTEXITCODE) { exit 1 }; exit $LASTEXITCODE"
+set "RADAR_BUILD_EXIT=%ERRORLEVEL%"
+if not "%RADAR_BUILD_EXIT%"=="0" (
+    echo [ERROR] dotnet publish returned %RADAR_BUILD_EXIT%.
+    exit /b %RADAR_BUILD_EXIT%
 )
 
 :run
-if not exist "%EXE%" (
-    echo Missing "%EXE%"
-    pause
+if not exist "%RADAR_EXE%" (
+    echo [ERROR] Executable is missing: "%RADAR_EXE%"
     exit /b 1
 )
-
-echo Starting POE2Radar. Start Path of Exile 2 and enter a zone first.
-echo Quit with F9, the tray icon, or by closing this window.
-cd /d "%OUT%"
-"%EXE%"
-if errorlevel 1 pause
+cd /d "%RADAR_OUT%" || exit /b 1
+echo [RUN] "%RADAR_EXE%"
+echo [RUN] Log: "%RADAR_STARTUP_LOG%"
+echo [RUN] Start Path of Exile 2 and enter a zone before starting the radar.
+"%RADAR_PS%" -NoProfile -Command "$ErrorActionPreference = 'Continue'; & $env:RADAR_EXE 2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath $env:RADAR_STARTUP_LOG -ErrorAction Stop; if ($null -eq $LASTEXITCODE) { exit 1 }; exit $LASTEXITCODE"
 exit /b %ERRORLEVEL%
+
+:finish
+echo.
+echo [EXIT] Code: %RADAR_EXIT%
+if exist "%RADAR_BUILD_LOG%" echo [LOG] Build: "%RADAR_BUILD_LOG%"
+if exist "%RADAR_STARTUP_LOG%" echo [LOG] Startup: "%RADAR_STARTUP_LOG%"
+echo.
+pause
+exit /b %RADAR_EXIT%

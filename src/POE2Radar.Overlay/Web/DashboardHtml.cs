@@ -451,6 +451,7 @@ internal static class DashboardHtml
         <button class="tab" data-tab="plugins">Plugins</button>
         <button class="tab" data-tab="automap">AutoMap</button>
         <button class="tab" data-tab="autofollow">AutoFollower</button>
+        <button class="tab" data-tab="campaign">Act Settings</button>
         <button class="tab" data-tab="settings">Settings</button>
       </div>
 
@@ -546,6 +547,59 @@ internal static class DashboardHtml
             <div class="sect" style="margin-top:14px">Кто подключён</div>
             <div id="partyRoster"></div>
             <div id="partyAdmin" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="campaign" hidden>
+        <div class="panel-grid">
+          <div class="card" style="grid-column:1/-1">
+            <h3>Act Settings</h3>
+            <fieldset id="actSettingsForm" disabled style="border:0;padding:0;margin:0;min-width:0">
+              <div class="controls" style="flex-wrap:wrap">
+                <label><input type="checkbox" data-act-opt="enabled"> Подсказки в игре</label>
+                <label><input type="checkbox" data-act-opt="routes"> Только маршруты кампании</label>
+                <label><input type="checkbox" data-act-opt="bonuses"> Постоянные бонусы</label>
+                <label><input type="checkbox" data-act-opt="sideQuests"> Побочные квесты</label>
+                <label><input type="checkbox" data-act-opt="vendor"> Торговцы при повышении уровня</label>
+                <label><input type="checkbox" data-act-opt="levelAdvice"> Темп прокачки</label>
+                <label>Язык подсказок <select data-act-opt="language"><option value="ru">RU</option><option value="en">EN</option></select></label>
+              </div>
+              <div class="row">
+                <label class="rl" for="actLog">Client.txt</label>
+                <input id="actLog" type="text" data-act-opt="logPath" style="width:100%" spellcheck="false">
+                <button id="actSave">Сохранить путь</button>
+              </div>
+            </fieldset>
+            <div id="actLive" class="znotes" style="display:block;white-space:pre-wrap"></div>
+            <div id="actMessage" role="status"></div>
+          </div>
+          <div class="card" style="grid-column:1/-1">
+            <h3>Маршрут и награды</h3>
+            <div class="controls">
+              <select id="actPage" aria-label="Акт">
+                <option value="0">Текущая зона</option>
+                <option value="1">Акт 1</option><option value="2">Акт 2</option>
+                <option value="3">Акт 3</option><option value="4">Акт 4</option>
+              </select>
+              <label><input id="actOnlyPoints" type="checkbox"> Только очки умений</label>
+              <span id="actPoints"></span>
+            </div>
+            <div id="actChecklist"></div>
+          </div>
+          <div class="card" style="grid-column:1/-1">
+            <h3>Path of Building 2</h3>
+            <div class="row">
+              <input id="actBuildCode" type="text" placeholder="https://pobb.in/… или код экспорта PoB2" style="width:100%" spellcheck="false">
+              <button id="actImport">Импорт</button><button id="actClearBuild">Очистить</button>
+            </div>
+            <div class="controls"><select id="actSpec" aria-label="Вариант дерева"></select><span id="actBuildInfo"></span></div>
+            <div id="actTree" style="max-width:900px"></div>
+            <div class="row"><span id="actNodeInfo"></span><button id="actUnpin">Убрать отметку с HUD</button></div>
+            <h3>Атлас</h3>
+            <label for="actAtlasNotes">Твой порядок прокачки Атласа · первые 5 строк показываются при открытии Атласа</label>
+            <textarea id="actAtlasNotes" maxlength="3000" rows="4" style="width:100%"></textarea>
+            <button id="actSaveAtlas">Сохранить заметки Атласа</button>
           </div>
         </div>
       </section>
@@ -868,7 +922,155 @@ $$('.tab').forEach(t=>t.onclick=()=>{
   if(activeTab==='atlas'){ if(!atlasData) loadAtlas(); else renderAtlas(); }
   if(activeTab==='inventory') loadInventory();
   if(activeTab==='plugins') loadPlugins();
+  if(activeTab==='campaign'&&!actPending) loadCampaign(!actSettingsReady);
 });
+
+/* ── Campaign guide ── */
+let actCatalog=[], actBuild=null, actSnapshot=null, actRevision='', actLoad=null;
+let actSettingsReady=false, actWrites=Promise.resolve(), actPending=0;
+const actMessage=t=>{ $('#actMessage').textContent=t; };
+async function actPost(body){
+  const r=await fetch('/api/campaign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const result=await r.json();
+  if(!r.ok) throw new Error(result.error||'Ошибка');
+}
+async function loadCampaign(full=false){
+  if(actLoad){
+    if(!full)return actLoad;
+    await actLoad;
+  }
+  actLoad=readCampaign(full);
+  try{await actLoad;}finally{actLoad=null;}
+}
+async function readCampaign(full){
+  try{
+    const data=await getJSON('/api/campaign'+(full?'?catalog=1':''));
+    if(full){
+      actCatalog=data.catalog; actBuild=data.build;
+      if(!actSettingsReady){
+        $$('[data-act-opt]').forEach(x=>{
+          if(x.type==='checkbox') x.checked=data.options[x.dataset.actOpt];
+          else x.value=data.options[x.dataset.actOpt];
+        });
+        $('#actLog').placeholder=data.defaultLog;
+        $('#actSettingsForm').disabled=false;
+        actSettingsReady=true;
+      }
+      $('#actAtlasNotes').value=data.atlasNotes||'';
+      const spec=$('#actSpec'); spec.replaceChildren();
+      (actBuild?.specs||[]).forEach((item,i)=>spec.add(new Option(item.title,i)));
+      if(actBuild) spec.value=actBuild.activeSpec;
+      renderCampaignTree();
+    }
+    actSnapshot=data;
+    renderCampaign();
+  }catch(err){ if(full) actMessage(err.message||'Панель кампании недоступна'); }
+}
+function renderCampaign(){
+  if(!actSnapshot) return;
+  const {view,completed,options,version,pinnedNode}=actSnapshot;
+  const ru=options.language==='ru', done=new Set(completed);
+  const area=view?.zone||'';
+  const lines=[view?.character ? view.character+' · '+view.level+' / '+view.areaLevel+' · '+area : 'Кампания '+version];
+  lines.push(options.enabled
+    ? (view?.act ? (ru?'Подсказки включены':'Hints enabled')
+      : view?.zoneCode ? (ru?'Зона вне актов 1–4':'Area outside Acts 1–4')
+      : (ru?'Подсказки включены · ожидаем данные зоны':'Hints enabled · waiting for area data'))
+    : (ru?'Подсказки выключены':'Hints disabled'));
+  if(view) lines.push(...view.lines.slice(1),view.logStatus+(view.logZone?' · '+view.logZone:''),ru
+    ? 'Готовые линии: '+view.readyIds.length+' / '+view.targetIds.length
+    : 'Routes ready: '+view.readyIds.length+' / '+view.targetIds.length);
+  $('#actLive').textContent=lines.join('\n');
+  $('#actNodeInfo').textContent=pinnedNode?'HUD · '+pinnedNode:'Нажми на узел, чтобы закрепить его в игре';
+  const act=Number($('#actPage').value), pointsOnly=$('#actOnlyPoints').checked;
+  const entries=actCatalog.filter(s=>(act?s.act===act:view&&s.zones.includes(view.zoneCode))&&(!pointsOnly||s.points>0));
+  const pointSteps=actCatalog.filter(s=>s.points>0&&(!act||s.act===act));
+  $('#actPoints').textContent=pointSteps.reduce((n,s)=>n+(done.has(s.id)?s.points:0),0)+' / '+pointSteps.reduce((n,s)=>n+s.points,0)+' SP';
+  const revision=JSON.stringify([view?.character,options.enabled,ru,entries.map(s=>[s.id,done.has(s.id)])]);
+  if(revision===actRevision)return;
+  actRevision=revision;
+  const checklist=$('#actChecklist'); checklist.replaceChildren();
+  for(const step of entries){
+    const label=document.createElement('label'); label.className='row'; label.style.alignItems='flex-start';
+    const input=document.createElement('input'); input.type='checkbox'; input.checked=done.has(step.id); input.disabled=!view?.character||!options.enabled;
+    input.onchange=()=>actAction({character:view.character,step:step.id,done:input.checked},false);
+    const copy=document.createElement('span');
+    const heading=document.createElement('strong'); heading.textContent=step.title+(step.points?'  +'+step.points+' SP':'');
+    const details=document.createElement('div'); details.textContent=ru?step.ru:step.en;
+    copy.append(heading,details); label.append(input,copy); checklist.append(label);
+  }
+}
+function actAction(body,full){
+  actPending++;
+  actWrites=actWrites.then(async()=>{
+    try{
+      if(actLoad)await actLoad;
+      try{
+        await actPost(body);
+        actMessage('Сохранено');
+      }catch(err){
+        actMessage('Не удалось сохранить. '+err.message);
+      }
+      actRevision='';
+      await loadCampaign(full);
+    }finally{actPending--;}
+  });
+  return actWrites;
+}
+function renderCampaignTree(){
+  const host=$('#actTree'), spec=actBuild?.specs[Number($('#actSpec').value)];
+  host.replaceChildren();
+  $('#actBuildInfo').textContent=spec?actBuild.className+' · '+spec.version+' · '+spec.allocated.length+' узлов':'';
+  if(!spec)return;
+  const wanted=new Set(spec.allocated);
+  const nodes=(actBuild.trees[spec.version]||[]).filter(n=>wanted.has(n.id));
+  if(!nodes.length){host.textContent='Координаты для этой версии дерева отсутствуют. ID: '+spec.allocated.join(', ');return;}
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+  const byId=new Map(nodes.map(n=>[n.id,n]));
+  const points=axis=>nodes.map(n=>n[axis]);
+  const x=Math.min(...points('x')),y=Math.min(...points('y'));
+  svg.setAttribute('viewBox',[x-260,y-260,Math.max(...points('x'))-x+520,Math.max(...points('y'))-y+520].join(' '));
+  svg.style.cssText='width:100%;height:430px;background:#12151c;border-radius:8px';
+  function shape(name,attrs,parent=svg){
+    const el=document.createElementNS(ns,name);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); parent.append(el); return el;
+  }
+  const edges=new Set();
+  for(const n of nodes) for(const id of n.links){
+    const to=byId.get(id), key=Math.min(id,n.id)+':'+Math.max(id,n.id);
+    if(!to||edges.has(key))continue;
+    edges.add(key);
+    shape('line',{x1:n.x,y1:n.y,x2:to.x,y2:to.y,stroke:'#586377','stroke-width':1.5,'vector-effect':'non-scaling-stroke'});
+  }
+  for(const n of nodes){
+    const g=shape('g',{transform:'translate('+n.x+' '+n.y+')',tabindex:0,role:'button','aria-label':n.name});
+    shape('circle',{r:48,fill:'#ffc87a',stroke:'#191c25','stroke-width':1,'vector-effect':'non-scaling-stroke'},g);
+    shape('title',{},g).textContent=n.name+'\n'+n.description;
+    g.style.cursor='pointer';
+    g.onclick=()=>actAction({pin:n.name},false);
+    g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick();}};
+  }
+  host.append(svg);
+}
+function saveActOption(input){
+  const value=input.type==='checkbox'?input.checked:input.value;
+  actMessage('Сохраняю…');
+  return actAction({options:{[input.dataset.actOpt]:value}},false);
+}
+$$('[data-act-opt]:not(#actLog)').forEach(x=>x.onchange=()=>saveActOption(x));
+$('#actSave').onclick=()=>saveActOption($('#actLog'));
+$('#actPage').onchange=$('#actOnlyPoints').onchange=renderCampaign;
+$('#actSpec').onchange=renderCampaignTree;
+$('#actImport').onclick=async()=>{
+  const button=$('#actImport'), input=$('#actBuildCode');
+  if(!input.value.trim())return;
+  button.disabled=true; actMessage('Загружаю билд…');
+  try{await actAction({import:input.value},true);}finally{button.disabled=false;}
+};
+$('#actClearBuild').onclick=()=>actAction({import:''},true);
+$('#actSaveAtlas').onclick=()=>actAction({atlasNotes:$('#actAtlasNotes').value},false);
+$('#actUnpin').onclick=()=>actAction({pin:''},false);
+setInterval(()=>{if(activeTab==='campaign'&&!actPending)loadCampaign(!actSettingsReady);},1500);
 
 /* ── polling (left rail vitals/zone/census) ── */
 async function getJSON(u){ const r=await fetch(u,{cache:'no-store'}); if(!r.ok) throw 0; return r.json(); }
