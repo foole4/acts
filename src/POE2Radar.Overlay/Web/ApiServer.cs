@@ -1059,15 +1059,25 @@ public sealed class ApiServer : IDisposable
             Reply(403, new { error = "Use the local radar dashboard." });
             return;
         }
-        if (ctx.Request.ContentType?.Split(';')[0].Trim() != "application/json" || ctx.Request.ContentLength64 < 0
-            || ctx.Request.ContentLength64 > 1024 * 1024)
+        const int maxBody = 1024 * 1024;
+        if (!string.Equals(ctx.Request.ContentType?.Split(';')[0].Trim(), "application/json", StringComparison.OrdinalIgnoreCase)
+            || ctx.Request.ContentLength64 > maxBody)
         {
             Reply(400, new { error = "Send a JSON request smaller than 1 MiB." });
             return;
         }
         try
         {
-            var command = JsonSerializer.Deserialize<CampaignCommand>(ReadBody(ctx), Json)
+            using var body = new MemoryStream();
+            Span<byte> buffer = stackalloc byte[4096];
+            int count;
+            while ((count = ctx.Request.InputStream.Read(buffer)) > 0)
+            {
+                if (body.Length + count > maxBody) throw new ArgumentException("Send a JSON request smaller than 1 MiB.");
+                body.Write(buffer[..count]);
+            }
+            body.Position = 0;
+            var command = JsonSerializer.Deserialize<CampaignCommand>(body, Json)
                 ?? throw new ArgumentException("Empty campaign request.");
             if (command.Options is { } options) campaign.SetOptions(options);
             else if (command.Step is { } step && command.Done is { } done) campaign.SetCompleted(command.Character ?? "", step, done);
